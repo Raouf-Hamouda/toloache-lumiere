@@ -1,0 +1,24 @@
+/* LUZ, inside the game. Its panel is the paper theatre of El Mito (31 Dec): it gets the painted wall, the relief of the titles and the paper of the label that the rest of the site has now. Nothing of the game itself changes. */
+@font-face{font-family:"Casa";src:url(../fonts/titre/IvresseTitre-Regular.woff2) format("woff2"),url(../fonts/titre/IvresseTitre-Regular.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Casa Texto";src:url(../fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap;size-adjust:95.1%;ascent-override:109%;descent-override:35%;line-gap-override:0%}
+:root{--serif:"Iowan Old Style","Casa Texto",Georgia,serif;--titre:"Casa","Ivresse Titre",var(--serif);
+ --cal:linear-gradient(112deg,rgba(255,252,226,.34),rgba(255,252,226,0) 44%,rgba(84,82,30,.13)),url(pared.webp) 0 0/944px 784px,url(pared.webp) 0 0/944px 784px,linear-gradient(rgba(120,120,70,.13) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(120,120,70,.13) 1px,transparent 1px) 0 0/34px 34px,var(--mito);
+ --hueco:-.5px -.6px 0 #fff,.6px .7px 0 #E0DAB0,1.1px 1.4px 0 #B4AE76,1.7px 2.1px 0 #9A9560,.022em .030em .012em rgba(62,58,14,.60),.048em .062em .034em rgba(70,66,18,.40),.090em .116em .070em rgba(78,74,24,.29),.150em .190em .130em rgba(84,80,30,.22);
+ --hoja:linear-gradient(101deg,rgba(255,251,238,.36),rgba(255,251,238,.13) 30%,rgba(255,251,238,0) 54%,rgba(122,74,26,.06) 80%,rgba(122,74,26,.17)),url(papel.webp) 0 0/256px,#F8DEB2;
+ --corte:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 60' preserveAspectRatio='none'%3E%3Cpath d='M1.8 0H12V60H1.8Q0 60 0 58.2V55C3.3 55 5.6 53.1 5.6 50.8V49.2C5.6 46.9 3.3 45 0 45V35C3.3 35 5.6 33.1 5.6 30.8V29.2C5.6 26.9 3.3 25 0 25V15C3.3 15 5.6 13.1 5.6 10.8V9.2C5.6 6.9 3.3 5 0 5V1.8Q0 0 1.8 0Z'/%3E%3C/svg%3E") 0 0/12px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 60' preserveAspectRatio='none'%3E%3Cpath transform='matrix(-1 0 0 1 12 0)' d='M1.8 0H12V60H1.8Q0 60 0 58.2V55C3.3 55 5.6 53.1 5.6 50.8V49.2C5.6 46.9 3.3 45 0 45V35C3.3 35 5.6 33.1 5.6 30.8V29.2C5.6 26.9 3.3 25 0 25V15C3.3 15 5.6 13.1 5.6 10.8V9.2C5.6 6.9 3.3 5 0 5V1.8Q0 0 1.8 0Z'/%3E%3C/svg%3E") 100% 0/12px 100% no-repeat,linear-gradient(#000 0 0) 50% 0/calc(100% - 23px) 100% no-repeat}
+/* the painted wall under every olive sheet */
+#chargement,.ticket,.hoja,#gain .cielo{background:var(--cal)!important;background-blend-mode:normal,multiply,multiply,normal,normal,normal!important}
+/* the small cards and the strip: the grain of the label on their own colour */
+.pasos li,#aide,.rond{background:url(papel.webp) 0 0/256px,var(--creme)!important;background-blend-mode:multiply!important}
+/* two fonts: the cut letters are the letters of the house, like « met + xcalli » */
+.rec .l{font-family:var(--titre)!important;font-weight:400!important;background:url(papel.webp) 0 0/256px,var(--c,#EFE4CD)!important;background-blend-mode:multiply!important}
+/* the buttons: the paper of the label ; what one buys keeps its notches */
+.plein,.vide,.hoja .plein{position:relative;clip-path:none!important;min-height:58px;padding:19px 38px 16px;color:#2B2118!important;background:var(--hoja)!important;background-blend-mode:normal,multiply,normal!important;box-shadow:none!important;border-radius:2px;font:400 19px/1.15 var(--titre)!important;letter-spacing:.05em!important;text-shadow:0 .7px 0 rgba(255,249,232,.75);
+ filter:drop-shadow(.4px .7px 0 #B58B50) drop-shadow(1px 2px 1px rgba(40,34,8,.42)) drop-shadow(5px 8px 7px rgba(40,34,8,.28));transition:translate .45s cubic-bezier(.22,.7,.2,1),filter .45s,opacity .3s!important}
+.plein::after,.vide::after{content:"";position:absolute;inset:6px;border:1px solid #2b21186b;border-radius:1px;pointer-events:none}
+.hoja .plein{min-width:230px;font-size:24px!important;padding:22px 46px 18px}
+@media (hover:hover){.plein:not([disabled]):hover,.vide:hover{translate:0 -4px;filter:drop-shadow(.4px .7px 0 #B58B50) drop-shadow(2px 4px 2px rgba(40,34,8,.34)) drop-shadow(9px 15px 13px rgba(40,34,8,.26))}}
+.plein:active,.vide:active{translate:0 1px;transform:none!important}
+#codelien{border-radius:0;-webkit-mask:var(--corte);mask:var(--corte)}
+#codelien::after{inset:7px 14px}
+@media (max-width:720px){.plein,.vide{padding:17px 24px 14px;font-size:17px!important}.hoja .plein{font-size:21px!important;padding:19px 40px 16px}}

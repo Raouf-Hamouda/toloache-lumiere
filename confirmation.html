@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:; form-action 'self'">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/favicon.svg?v=20261023x" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png?v=20261023x" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png?v=20261023x">
+<title>Confirmation. Ivresse d'Amour, Toloache Legitimo</title>
+<link rel="stylesheet" href="assets/css/site.css?v=61fcd7b8">
+<link rel="stylesheet" href="assets/css/pages.css?v=d2c02b15">
+<script src="assets/js/logo.js?v=7bf3bd80"></script>
+<script src="assets/js/sceau_anime.js?v=6760cc48"></script>
+<script src="assets/js/emblemes.js?v=93410c16"></script>
+<script src="assets/data/maison.js"></script><script src="assets/js/site.js?v=9ef93b5b"></script>
+<script src="assets/js/typograf.min.js?v=1a45b5f3" defer></script>
+<script src="assets/js/studio.js?v=0f4f32f1" defer></script>
+<noscript><style>.fondu,.section,main *{opacity:1!important}.fondu{transform:none!important}[data-lang="fr"]{display:block!important}</style></noscript>
+<link rel="stylesheet" href="assets/luz/luz.css?v=0acac241">
+<link rel="stylesheet" href="assets/luz/letras.css?v=0acac241">
+<script src="assets/luz/luz.js?v=0acac241" defer></script>
+<script src="assets/luz/escenas.js?v=0acac241" defer></script>
+<script src="assets/luz/papel.js?v=0acac241" defer></script>
+</head>
+<body data-page=""
+      data-titre-fr="Confirmation. Ivresse d'Amour, Toloache Legitimo"
+      data-titre-es="Confirmación. Ivresse d'Amour, Toloache Legitimo"
+      data-titre-en="Confirmation. Ivresse d'Amour, Toloache Legitimo">
+<main class="page page--info">
+  <section class="entete-page">
+    <div class="boite">
+      <h1 data-fr="Votre commande est notée" data-es="Su pedido queda anotado" data-en="Your order is noted">Votre commande est notée</h1>
+      <p class="chapo"
+         data-mx-fr="Vous allez recevoir votre note de vente par courriel, avec le lot et le numéro de chaque bouteille." data-mx-es="Va a recibir su nota de venta por correo electrónico, con el lote y el número de cada botella." data-mx-en="You will receive your sales note by email, with the lot and the number of each bottle." data-fr="Vous allez recevoir votre facture par courriel, avec le lot et le numéro de chaque bouteille."
+         data-es="Va a recibir su factura por correo electrónico, con el lote y el número de cada botella."
+         data-en="You will receive your invoice by email, with the lot and the number of each bottle.">Vous allez recevoir votre facture par courriel, avec le lot et le numéro de chaque bouteille.</p>
+    </div>
+  </section>
+  <section class="section section--filet">
+    <div class="boite">
+      <div class="colonne">
+        <p data-fr="Merci. Nous avons bien reçu votre commande."
+           data-es="Gracias. Recibimos su pedido."
+           data-en="Thank you. We have received your order.">Merci. Nous avons bien reçu votre commande.</p>
+        <p data-mx-fr="Un autre courriel donnera le transporteur et le numéro de suivi." data-mx-es="Otro correo le dará la paquetería y el número de guía." data-mx-en="Another email will give the carrier and the tracking number." data-fr="Le courriel précisera aussi le transporteur et le délai, ou le retrait chez Toloache, à Paris."
+           data-es="El correo también indicará el transportista y el plazo, o la recogida en Toloache, en París."
+           data-en="The email will also give the carrier and the delivery time, or the pick-up details at Toloache, in Paris.">Le courriel précisera aussi le transporteur et le délai, ou le retrait chez Toloache, à Paris.</p>
+        <div data-lang="fr">
+          <p>Si quelque chose doit changer, écrivez-nous par la page <a class="lien" href="/toloache-lumiere/contact?sujet=commande">Contact</a>.</p>
+        </div>
+        <div data-lang="es">
+          <p>Si algo debe cambiar, escríbanos por la página <a class="lien" href="/toloache-lumiere/contact?sujet=commande">Contacto</a>.</p>
+        </div>
+        <div data-lang="en">
+          <p>If anything needs to change, write to us through the <a class="lien" href="/toloache-lumiere/contact?sujet=commande">Contact</a> page.</p>
+        </div>
+        <p class="mention" style="margin-top:calc(var(--u)*4)">Villa Sola de Vega, Oaxaca</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--creme">
+    <div class="boite">
+      <p class="kicker" data-fr="Récapitulatif" data-es="Resumen" data-en="Summary">Récapitulatif</p>
+      <dl class="faits">
+        <div class="faits__l" hidden>
+          <dt class="faits__k" data-fr="Numéro" data-es="Número" data-en="Number">Numéro</dt>
+          <dd class="faits__v" id="conf-numero"></dd>
+        </div>
+        <div class="faits__l">
+          <dt class="faits__k" data-fr="Bouteilles" data-es="Botellas" data-en="Bottles">Bouteilles</dt>
+          <dd class="faits__v" id="conf-bouteilles"></dd>
+        </div>
+        <div class="faits__l">
+          <dt class="faits__k" data-fr="Total" data-es="Total" data-en="Total">Total</dt>
+          <dd class="faits__v" id="conf-total"></dd>
+        </div>
+        <div class="faits__l" hidden>
+          <dt class="faits__k" data-fr="Paiement" data-es="Pago" data-en="Payment">Paiement</dt>
+          <dd class="faits__v" id="conf-paiement"></dd>
+        </div>
+        <div class="faits__l">
+          <dt class="faits__k" data-fr="Courriel" data-es="Correo" data-en="Email">Courriel</dt>
+          <dd class="faits__v"><span data-courriel="1"></span></dd>
+        </div>
+        <div class="faits__l">
+          <dt class="faits__k" data-mx-fr="Note de vente" data-mx-es="Nota de venta" data-mx-en="Sales note" data-fr="Facture" data-es="Factura" data-en="Invoice">Facture</dt>
+          <dd class="faits__v"
+              data-fr="Numérotée et jointe au courriel de confirmation."
+              data-es="Numerada y adjunta al correo de confirmación."
+              data-en="Numbered and attached to the confirmation email.">Numérotée et jointe au courriel de confirmation.</dd>
+        </div>
+        <div class="faits__l">
+          <dt class="faits__k" data-fr="Envoi" data-es="Envío" data-en="Shipping">Envoi</dt>
+          <dd class="faits__v" id="conf-envoi"
+              data-fr="Livraison offerte."
+              data-es="Envío gratuito."
+              data-en="Free shipping.">Livraison offerte.</dd>
+        </div>
+        <div class="faits__l">
+          <dt class="faits__k" data-fr="Le lot" data-es="El lote" data-en="The lot">Le lot</dt>
+          <dd class="faits__v">
+            <span data-lang="fr">Chaque bouteille porte un numéro manuscrit. Il permet de retrouver son lot dans <a class="lien" href="/toloache-lumiere/el-registro">El Registro</a>.</span>
+            <span data-lang="es">Cada botella lleva un número manuscrito. Permite encontrar su lote en <a class="lien" href="/toloache-lumiere/el-registro">El Registro</a>.</span>
+            <span data-lang="en">Each bottle bears a handwritten number. It allows you to find its lot in <a class="lien" href="/toloache-lumiere/el-registro">El Registro</a>.</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+  <section class="section section--serre section--filet">
+    <div class="boite centre">
+      <p><a class="lien-discret" href="/toloache-lumiere/panier" data-fr="Le panier" data-es="El carrito" data-en="The bag">Le panier</a></p>
+      <p><a class="lien-discret" href="/toloache-lumiere/el-registro" data-fr="El Registro" data-es="El Registro" data-en="El Registro">El Registro</a></p>
+      <p><a class="lien-discret" href="/toloache-lumiere/les-mezcales" data-fr="Les trois bouteilles" data-es="Las tres botellas" data-en="The three bottles">Les trois bouteilles</a></p>
+    </div>
+  </section>
+</main>
+<script>siteChrome.init();(function(){var c=window.siteChrome;if(c&&c.panier&&c.bouteilles&&c.bouteilles.length){c.panier.ajouter(c.bouteilles[0].id,0)}})();</script>
+<script>(function(){var C=window.siteChrome;if(!C||!C.panier)return;var $=function(i){return document.getElementById(i)};function mettre(i,m){C.dire($(i),typeof m==="string"?[m,m,m]:m)}function lire(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}function noms(l){var T=["fr","es","en"].map(function(L){return l.map(function(x){var b=(C.bouteilles||[]).filter(function(y){return y.id===x.ref})[0];return(b?b[L]:x.name||x.ref)+" × "+x.qty}).join(", ")});return T}function argent(c,d){if(!C.mexique||!d||!d.cur||d.cur==="mxn"===C.auMexique())return C.euros(c);var n=Math.round(c)/100;return d.cur==="mxn"?"$"+String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",")+" MXN":String(n).replace(".",",")+" €"}function montrer(d){if(d&&d.numero){mettre("conf-numero",d.numero);$("conf-numero").parentNode.hidden=false}if(d&&d.lignes&&d.lignes.length){mettre("conf-bouteilles",noms(d.lignes));var e=argent(d.total,d);mettre("conf-total",d.code?[e+", remise déduite",e+", descuento aplicado",e+", discount applied"]:e);if(d.port)mettre("conf-envoi",argent(d.port,d))}else{mettre("conf-bouteilles",["Aucune commande n’a été faite depuis cet appareil.","No se hizo ningún pedido desde este aparato.","No order was made from this device."]);mettre("conf-total",C.euros(0))}var m=d&&d.courriel||"";if(!m)try{m=localStorage.getItem("ida.courriel")||""}catch(e2){}document.querySelectorAll("[data-courriel]").forEach(function(x){C.dire(x,m?[m,m,m]:["Non lue depuis cet appareil","No leída desde este aparato","Not read from this device"])});C.appliquerLangue(C.langue(),document)}var q=new URLSearchParams(location.search),a=lire("ida.attente"),num=q.get("c")||a&&a.numero,cle=q.get("k")||a&&a.cle,der=lire("ida.derniere");if(q.get("c"))try{history.replaceState(null,"",location.pathname)}catch(e3){}if(!num||!cle||!C.porte()){montrer(der);return}var fois=0;(function voir(){fetch(C.porte()+"/etat_commande.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({number:num,key:cle})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d.paid||d.state!=="pay"){if(d.paid){C.panier.vider();if(C.remise)C.remise.poser("")}try{localStorage.removeItem("ida.attente");localStorage.setItem("ida.derniere",JSON.stringify(d))}catch(e4){}montrer(d);var p=$("conf-paiement");mettre("conf-paiement",d.paid?["Reçu, merci.","Recibido, gracias.","Received, thank you."]:["Pas encore reçu","Aún no recibido","Not received yet"]);p.parentNode.hidden=false;return}if(d.bon){C.panier.vider();if(C.remise)C.remise.poser("");try{localStorage.removeItem("ida.attente");localStorage.setItem("ida.derniere",JSON.stringify(d))}catch(e5){}montrer(d);mettre("conf-paiement",["Votre bon OXXO est prêt. Payez-le en caisse : la commande part dès que le paiement arrive, le plus souvent le jour ouvré suivant.","Su vale de OXXO está listo. Páguelo en caja: el pedido sale en cuanto llegue el pago, por lo general el siguiente día hábil.","Your OXXO slip is ready. Pay it at the counter: the order leaves as soon as the payment arrives, usually on the next working day."]);$("conf-paiement").parentNode.hidden=false;return}if(++fois<6){setTimeout(voir,1500);return}location.href="/toloache-lumiere/paiement?retour=1"}).catch(function(){montrer(der)})})()})();</script>
+<script src="assets/js/tenue.js?v=a9722a16" defer></script>
+</body>
+</html>

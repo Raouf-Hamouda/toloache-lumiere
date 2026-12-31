@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:; form-action 'self'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La jima</title>
+<!-- 31 dec 2026, Raouf : « le panneau du jeu comme El Mito, et mieux montrer comment on joue ». Tout ce qui est pose sur le champ est du papier decoupe :
+     le papier quadrille, les agaves, la main et les nuages sont ceux de la page El Mito (assets/img/papel). Le champ en 3D et la regle du jeu ne changent pas. -->
+<style>
+  @font-face{font-family:"Ivresse Titre";src:url(../../fonts/titre/IvresseTitre-Regular.woff2) format("woff2");font-display:block}
+  @font-face{font-family:"Papel";src:url(../../img/papel/besley-900.woff2) format("woff2");font-display:swap}
+  :root{--mito:#C9C48D;--mito-2:#B9B482;--mito-3:#A6A274;--creme:#FCF3DF;--claro:#FEF9F3;--encre:#2B2118;--brun:#443A22;--brique:#BC2A13;--durazno:#FED5A3;--sol:#F0A843;--agave:#355E64;--agave-2:#9EB19E;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--titre:"Ivresse Titre",var(--serif);
+    --quad:linear-gradient(rgba(120,120,70,.17) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(120,120,70,.17) 1px,transparent 1px) 0 0/34px 34px;--hueco:0 1px 0 rgba(43,33,24,.5),0 2px 0 rgba(43,33,24,.17),0 7px 16px rgba(60,50,20,.3)}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--mito);overflow:hidden;font-family:var(--serif);color:var(--encre);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+  #scene{position:fixed;inset:0} #scene,canvas{touch-action:none;overscroll-behavior:none} canvas{display:block;cursor:none} [hidden]{display:none!important}
+  h1,h2,h3,p{margin:0} button{font:inherit;color:inherit}
+
+  /* ---- on affute ---- */
+  #chargement{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--quad),var(--mito);transition:opacity .7s ease} #chargement.parti{opacity:0;pointer-events:none}
+  #chargement p{font:400 34px/1.1 var(--titre);letter-spacing:.03em;color:var(--claro);text-shadow:var(--hueco)}
+  .barre{position:relative;width:170px;height:12px;overflow:hidden;background:var(--mito-3);clip-path:polygon(0 12%,3% 0,98% 6%,100% 90%,96% 100%,2% 94%)} .barre i{position:absolute;inset:0;background:var(--brique);transform-origin:left;animation:pousse 2.4s cubic-bezier(.4,0,.2,1) infinite} @keyframes pousse{0%{transform:scaleX(0)}72%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+
+  /* ---- le compte des pencas : une feuille de papier epinglee dans le coin ---- */
+  #ticketbox{position:fixed;top:18px;left:18px;z-index:20;width:min(330px,calc(100vw - 36px));filter:drop-shadow(1px 2px 1px rgba(43,33,24,.3)) drop-shadow(2px 12px 18px rgba(43,33,24,.3));transform:rotate(-1.1deg);transition:opacity .5s,translate .6s cubic-bezier(.2,.9,.2,1)}
+  .ticket{position:relative;padding:17px 20px 16px;background:var(--quad),var(--mito);clip-path:polygon(0 1.5%,22% 0,51% 1.2%,78% 0,100% 1.8%,99.3% 34%,100% 66%,99.2% 98.6%,74% 100%,46% 98.8%,20% 100%,.6% 98.4%,1% 60%,0 30%)}
+  .tete{display:flex;align-items:baseline;justify-content:space-between;gap:14px} h1{font:400 28px/1.05 var(--titre);letter-spacing:.01em;white-space:nowrap;color:var(--claro);text-shadow:var(--hueco)}
+  .val{font:400 22px/1 var(--titre);letter-spacing:0;color:var(--encre);font-variant-numeric:tabular-nums;white-space:nowrap}
+  #sous{margin-top:7px;font-size:16px;line-height:1.35;color:var(--encre)}
+  /* les trois coupes : a ras, juste, haute. La bande EST le score */
+  #barres{display:flex;height:19px;margin-top:13px;overflow:hidden;background:var(--mito-3);clip-path:polygon(0 14%,2% 0,30% 8%,62% 0,99% 9%,100% 88%,97% 100%,58% 92%,24% 100%,1% 93%)} #barres i{display:block;flex:0 0 0;transition:flex-basis .45s cubic-bezier(.2,.9,.3,1)} .b0{background:var(--claro)} .b1{background:var(--sol)} .b2{background:#5B7F4E}
+  #verdict{margin-top:8px;min-height:1.35em;font-size:15.5px;line-height:1.35;color:var(--brun)}
+  .ticket.frappe{animation:hud-frappe .3s ease-out} @keyframes hud-frappe{0%{transform:translateY(-3px) rotate(.6deg)}100%{transform:none}}
+
+  /* ---- ce qu'il faut faire maintenant : une bande de papier ---- */
+  #aide{position:fixed;left:50%;bottom:22px;z-index:20;width:max-content;max-width:calc(100vw - 150px);transform:translateX(-50%);padding:12px 30px 11px;text-align:center;font-size:18px;line-height:1.3;color:var(--encre);background:var(--creme);clip-path:polygon(0 0,2% 22%,.4% 48%,2.2% 74%,0 100%,100% 100%,98% 76%,99.7% 50%,97.9% 24%,100% 0)}
+  .rond{position:fixed;bottom:18px;z-index:21;display:grid;place-items:center;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--creme);color:var(--encre);cursor:pointer;box-shadow:0 2px 3px rgba(43,33,24,.3),0 9px 22px rgba(43,33,24,.28);transition:transform .35s cubic-bezier(.2,1.5,.4,1)} .rond:hover{transform:scale(1.07)} .rond:focus-visible,.plein:focus-visible,.vide:focus-visible,#rejouer:focus-visible{outline:3px solid var(--encre);outline-offset:3px} #plein{left:18px} #plein svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round} #comment{left:78px;font:400 27px/1 var(--titre)}
+  #impact{position:fixed;z-index:19;width:104px;height:104px;margin:-52px 0 0 -52px;opacity:0;pointer-events:none;background:var(--claro);clip-path:polygon(50% 0,57% 31%,79% 9%,69% 38%,100% 36%,73% 52%,96% 74%,66% 66%,68% 98%,50% 72%,30% 97%,34% 66%,3% 73%,27% 51%,0 34%,31% 37%,20% 8%,43% 31%)} #impact.frappe{animation:impact-coa .32s cubic-bezier(.12,.75,.2,1)} @keyframes impact-coa{0%{opacity:1;transform:scale(.3)}55%{opacity:1;transform:scale(.9) rotate(9deg)}100%{opacity:0;transform:scale(1.2) rotate(14deg)}}
+
+  /* ---- le geste, montre sur le champ : la main d'El Mito passe en travers, ou tire vers le haut ---- */
+  #geste{position:fixed;left:50%;top:50%;z-index:18;width:min(62vw,420px);height:200px;margin:-100px 0 0 calc(min(62vw,420px)/-2);pointer-events:none;opacity:0;transition:opacity .4s} #geste.vu{opacity:1}
+  #geste .trait{position:absolute;left:0;top:50%;width:100%;height:6px;background:repeating-linear-gradient(90deg,var(--claro) 0 18px,transparent 18px 32px);transform:rotate(-13deg);filter:drop-shadow(0 2px 2px rgba(43,33,24,.4))}
+  #geste .main{position:absolute;left:0;top:50%;width:150px;aspect-ratio:679/319;margin:-26px 0 0 -40px;background:url(../../img/papel/mano_alta_800.webp) 0 0/contain no-repeat;filter:drop-shadow(1px 4px 4px rgba(43,33,24,.4));animation:geste-coa 1.7s cubic-bezier(.45,0,.25,1) infinite}
+  @keyframes geste-coa{0%{transform:translate(0,44px);opacity:0}14%{opacity:1}74%{transform:translate(min(56vw,370px),-46px);opacity:1}100%{transform:translate(min(56vw,370px),-46px);opacity:0}}
+  #geste.haut .trait{display:none} #geste.haut .main{left:50%;margin-left:16px;animation:geste-barreta 1.5s cubic-bezier(.4,0,.2,1) infinite} @keyframes geste-barreta{0%{transform:translate(0,80px);opacity:0}20%{opacity:1}78%{transform:translate(0,-84px);opacity:1}100%{transform:translate(0,-92px);opacity:0}}
+  #geste .fleche{display:none;position:absolute;left:50%;top:-34px;width:84px;height:150px;margin-left:-84px;background:var(--brique);clip-path:polygon(50% 0,100% 40%,72% 38%,74% 100%,28% 98%,29% 39%,0 41%)} #geste.haut .fleche{display:block;animation:fleche-haut 1.5s ease-in-out infinite} @keyframes fleche-haut{0%,100%{transform:translateY(16px)}50%{transform:translateY(-12px)}}
+
+  /* ---- comment on joue : trois petites scenes de papier, puis « Jouer » ---- */
+  #regles{position:fixed;inset:0;z-index:28;display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:clamp(12px,3vh,30px) clamp(12px,3vw,40px);background:rgba(43,33,24,.34);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s} #regles.vu{opacity:1;visibility:visible;transition-delay:0s}
+  .hoja{position:relative;width:min(1040px,100%);padding:clamp(22px,4.4vh,46px) clamp(18px,3.6vw,52px) clamp(24px,4.6vh,48px);text-align:center;background:var(--quad),var(--mito);isolation:isolate;overflow:hidden;clip-path:polygon(0 .8%,18% 0,43% .9%,71% 0,100% 1%,99.6% 30%,100% 58%,99.5% 99.2%,77% 100%,48% 99.1%,22% 100%,.4% 99%,.7% 62%,0 33%);transform:translateY(26px) rotate(-.6deg);transition:transform .7s cubic-bezier(.2,1.2,.3,1)} #regles.vu .hoja{transform:rotate(-.6deg)}
+  .hoja::before,.hoja::after,#gain .cielo::before,#gain .cielo::after{content:"";position:absolute;z-index:-1;left:-2%;right:-2%;bottom:0;height:52%;background:var(--mito-2);-webkit-mask:url(../../img/papel/nubes_1.svg) 0 0/1300px 100% repeat-x;mask:url(../../img/papel/nubes_1.svg) 0 0/1300px 100% repeat-x} .hoja::after,#gain .cielo::after{height:26%;background:var(--mito-3);-webkit-mask:url(../../img/papel/nubes_2.svg) -300px 0/1500px 100% repeat-x;mask:url(../../img/papel/nubes_2.svg) -300px 0/1500px 100% repeat-x}
+  .hoja h2{font:400 clamp(42px,8.4vh,86px)/1 var(--titre);letter-spacing:.02em;color:var(--claro);text-shadow:var(--hueco)} .hoja>p{margin-top:8px;font-size:clamp(17px,2.6vh,22px);line-height:1.35}
+  .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.9vw,26px);margin:clamp(16px,3.4vh,34px) 0 clamp(18px,3.6vh,36px);padding:0;list-style:none} .pasos li{display:grid;grid-template-rows:auto 1fr;padding:11px 11px 18px;text-align:left;background:var(--creme);box-shadow:0 2px 2px rgba(43,33,24,.2),0 12px 24px rgba(43,33,24,.2);transform:rotate(-1deg)} .pasos li:nth-child(2){transform:rotate(.8deg)} .pasos li:nth-child(3){transform:rotate(-.4deg)}
+  .vue{position:relative;height:clamp(116px,25vh,206px);overflow:hidden;background:#6FA39B} li:nth-child(2) .vue{background:#C98A4B} li:nth-child(3) .vue{background:#A81650} .pasos h3{margin:14px 8px 0;font:400 clamp(21px,3vh,29px)/1.05 var(--titre);letter-spacing:.02em} .pasos li p{margin:6px 8px 0;font-size:clamp(15.5px,2.1vh,18px);line-height:1.38;color:var(--brun)}
+  .pasos.dos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin-inline:auto}
+  .v-ag{position:absolute;left:50%;bottom:-8%;width:78%;max-width:264px;aspect-ratio:994/738;transform:translateX(-50%);background:url(../../img/papel/agave_1200.webp) 50% 100%/contain no-repeat;filter:drop-shadow(1px 4px 4px rgba(43,33,24,.3))}
+  .v-ho{position:absolute;left:50%;top:36%;width:15px;height:66px;margin-left:-8px;background:linear-gradient(90deg,var(--agave-2) 50%,var(--agave) 50%);clip-path:polygon(50% 0,100% 74%,60% 100%,38% 100%,0 72%);opacity:0} .v-ho:nth-of-type(2){margin-left:-46px;rotate:-24deg} .v-ho:nth-of-type(3){margin-left:28px;rotate:22deg}
+  .v-ma{position:absolute;left:0;top:52%;width:104px;aspect-ratio:679/319;background:url(../../img/papel/mano_alta_500.webp) 0 0/contain no-repeat;filter:drop-shadow(1px 3px 3px rgba(43,33,24,.4))} .v-li{position:absolute;left:12%;right:12%;top:58%;height:4px;background:repeating-linear-gradient(90deg,var(--claro) 0 10px,transparent 10px 18px);transform:rotate(-12deg)}
+  .v-pi{position:absolute;left:50%;bottom:16%;width:clamp(74px,16vh,124px);aspect-ratio:100/112;transform:translateX(-50%);filter:drop-shadow(1px 4px 4px rgba(43,33,24,.32))} .v-pi svg{display:block;width:100%;height:100%} .v-ti{position:absolute;left:-4%;right:-4%;bottom:-6%;height:34%;background:#7A4A25;clip-path:polygon(0 26%,14% 8%,30% 22%,48% 4%,66% 20%,84% 6%,100% 24%,100% 100%,0 100%)} .v-fl{position:absolute;right:13%;top:16%;width:40px;height:88px;background:var(--brique);clip-path:polygon(50% 0,100% 38%,71% 36%,73% 100%,28% 98%,29% 37%,0 39%)}
+  .v-re{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(30px,6.4vh,54px)}
+  @media (prefers-reduced-motion:no-preference){ #regles.vu .v-ma{animation:v-pasa 3s cubic-bezier(.45,0,.25,1) infinite} #regles.vu .v-ho{animation:v-cae 3s linear infinite} #regles.vu .v-pi{animation:v-sale 3s cubic-bezier(.4,0,.2,1) infinite} #regles.vu .v-fl{animation:v-sube 1.5s ease-in-out infinite alternate} #regles.vu .v-re .l{animation:v-letra 3s cubic-bezier(.2,1.5,.4,1) infinite;animation-delay:calc(var(--i)*90ms)} }
+  @keyframes v-pasa{0%,8%{left:-34%;transform:translateY(24px)}46%,100%{left:104%;transform:translateY(-38px)}} @keyframes v-cae{0%,26%{opacity:1;transform:none}38%{opacity:1;transform:translate(8px,14px) rotate(24deg)}66%,100%{opacity:0;transform:translate(26px,118px) rotate(120deg)}} @keyframes v-sale{0%,14%{transform:translate(-50%,34%)}58%,86%{transform:translate(-50%,-14%)}100%{transform:translate(-50%,34%)}} @keyframes v-sube{from{transform:translateY(9px)}to{transform:translateY(-7px)}} @keyframes v-letra{0%{opacity:0;translate:0 -26px}10%,88%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+  @media (prefers-reduced-motion:reduce){ .v-ho{opacity:1} .v-ma{left:46%} }
+  /* des lettres decoupees, comme « met + xcalli » */
+  .rec{display:inline-flex;filter:drop-shadow(1px 3px 3px rgba(43,33,24,.36))} .rec .l{display:inline-grid;place-items:center;min-width:.74em;height:1.2em;margin:0 -.03em;padding:0 .1em .04em;font:900 1em/1 "Papel",Georgia,serif;background:var(--c,#EFE4CD);color:var(--t,#BC2A13);clip-path:polygon(var(--q,0 4%,97% 0,100% 96%,4% 100%));rotate:var(--r,-3deg)}
+  .plein,.vide{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 34px;border:0;font-size:20px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .35s cubic-bezier(.2,1.5,.4,1)} .plein{background:var(--encre);color:var(--creme);clip-path:polygon(0 4%,26% 0,60% 4%,100% 1%,99.2% 52%,100% 97%,70% 100%,34% 97%,.6% 100%,1% 50%)} .plein:hover{background:var(--brique);color:#fff} .plein:active{transform:scale(.97)} .plein[disabled]{opacity:.6;cursor:default} .vide{background:none;color:var(--encre);box-shadow:inset 0 0 0 2px var(--encre)} .vide:hover{background:rgba(43,33,24,.1)} .hoja .plein{min-width:210px;min-height:64px;font:400 27px/1 var(--titre);letter-spacing:.03em}
+
+  /* ---- LE GAIN : la feuille d'El Mito glisse a gauche ; le billet de la maison est pose dessus, le code s'y ecrit a la main ---- */
+  #gain{position:fixed;inset:0;z-index:30;display:flex;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s} #gain.vu{opacity:1;visibility:visible;transition-delay:0s}
+  #gain .cielo{position:fixed;z-index:-1;inset:0 auto 0 0;width:min(790px,64vw);background:var(--quad),var(--mito);clip-path:polygon(0 0,96% 0,99% 9%,95.500% 19%,98.600% 30%,96% 42%,99.200% 54%,95.800% 66%,98.800% 78%,96.200% 89%,98.400% 100%,0 100%);transform:translateX(-100%);transition:transform .95s cubic-bezier(.2,.9,.2,1)} #gain.vu .cielo{transform:none} .sombra{position:fixed;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(43,33,24,.5),rgba(43,33,24,0) 78%)}
+  .cielo i{position:absolute;right:6%;bottom:-3%;width:min(250px,17vw);aspect-ratio:994/738;background:url(../../img/papel/agave_1200.webp) 50% 100%/contain no-repeat;filter:drop-shadow(2px 6px 6px rgba(43,33,24,.3))}
+  .gain__c{width:min(590px,54vw);margin:auto 0;padding:clamp(18px,3.4vh,44px) 0 clamp(18px,3.4vh,44px) clamp(24px,5vw,84px);transform:translateX(-40px);opacity:0;transition:transform .9s cubic-bezier(.2,.9,.2,1) .25s,opacity .6s .25s} #gain.vu .gain__c{transform:none;opacity:1}
+  .gana{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px} .gana h2{font:400 clamp(40px,min(5vw,9vh),74px)/1 var(--titre);letter-spacing:.015em;color:var(--claro);text-shadow:var(--hueco)} .gana .rec{font-size:clamp(28px,min(3.3vw,6vh),48px)}
+  .gain__c p{font-size:19px;line-height:1.45;color:var(--encre)} .gain__c #gain-mot{margin:14px 0 0}
+  .billet{position:relative;container-type:inline-size;width:min(100%,calc((100vh - 392px)*2.0516));min-width:min(100%,330px);aspect-ratio:2.0516;margin:24px 0 26px;rotate:-1deg} .billet img{position:absolute;left:-4.12%;top:-9.125%;width:121.2%;height:auto;pointer-events:none}
+  .billet__t{position:absolute;left:49.5%;top:56.5%;font:italic 400 3.96cqi/1.2 Georgia,"Times New Roman",serif;color:#33291F;white-space:nowrap;transform:rotate(-.38deg)}
+  #codeval{position:absolute;left:27.4%;width:65%;bottom:9.8%;height:1.3em;box-sizing:border-box;text-align:center;white-space:nowrap;transform:rotate(-.38deg);user-select:all;-webkit-user-select:all;font:400 clamp(20px,6.5cqi,40px)/1.3 "Bradley Hand","Segoe Print","Coming Soon",casual,cursive;letter-spacing:.03em;color:#1E3A6E;clip-path:inset(-20% 100% -20% 0)} #codeval.ecrit{clip-path:inset(-20% -4% -20% 0);transition:clip-path 1.3s cubic-bezier(.45,.05,.55,.95) .25s} #codeval.raye{text-decoration:line-through;text-decoration-thickness:2px;user-select:none;-webkit-user-select:none} #codeval::selection{background:rgba(30,58,110,.14)}
+  #codef,.gain__b{display:flex;gap:12px} .billet[hidden] ~ .gain__b{margin-top:26px} .gain__c input{flex:1 1 0;min-width:0;height:60px;padding:0 18px;border:0;border-radius:0;background:var(--creme);color:var(--encre);font:inherit;font-size:19px;outline:0;box-shadow:0 2px 2px rgba(43,33,24,.2),0 8px 18px rgba(43,33,24,.14);user-select:text;-webkit-user-select:text;-webkit-appearance:none;appearance:none} .gain__c input::placeholder{color:#7a6a4c;opacity:1} .gain__c input:focus{box-shadow:0 0 0 2.5px var(--encre)}
+  .gain__b .plein{flex:1 1 auto} .gain__c #codem{margin-top:14px;font-size:16px;color:var(--brun);min-height:1.5em} .gain__c #codem:empty{min-height:0;margin:0} .gain__c #codem.faute{color:#8E1B08;font-weight:600}
+  #rejouer{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:9px 0;font-size:17px;color:var(--encre);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+  body.gagne :is(#ticketbox,#aide,.rond,#geste),body.lit :is(#ticketbox,#aide,.rond,#geste){opacity:0;pointer-events:none;transition:opacity .4s} body.lit #ticketbox{translate:0 -20px}
+
+  /* ---- le telephone ---- */
+  @media (max-width:720px){
+    #ticketbox{top:10px;left:10px;width:min(252px,calc(100vw - 20px))} .ticket{padding:12px 15px 11px} h1{font-size:22px} .val{font-size:17px} #sous{display:none} #barres{height:14px;margin-top:9px} #verdict{margin-top:6px;font-size:14px} #verdict:empty{display:none}
+    #aide{left:calc(50% + 54px);bottom:14px;max-width:calc(100vw - 134px);padding:10px 20px 9px;font-size:15.5px;text-wrap:balance} #plein{left:12px} #comment{left:62px} .rond{bottom:12px;width:44px;height:44px} #comment{font-size:24px}
+    .hoja{padding:22px 16px 22px} .hoja h2{font-size:clamp(38px,12vw,54px)} .hoja>p{font-size:17px} .pasos,.pasos.dos{grid-template-columns:minmax(0,1fr);gap:9px;margin:14px 0 16px} .pasos li{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto;align-items:center;padding:7px 10px 7px 7px} .vue{height:92px} .pasos h3{margin:0 0 0 12px;font-size:21px} .pasos li p{margin:3px 0 0 12px;font-size:15px;line-height:1.3} .v-ma{width:64px} .v-ho{height:36px;width:10px} .v-pi{width:56px} .v-fl{right:6%;width:22px;height:48px} .v-re{font-size:27px} .hoja .plein{width:100%;min-height:56px;font-size:24px}
+    #gain .cielo{width:100%;inset:auto 0 0 0;height:88%;clip-path:polygon(0 3%,9% .5%,21% 2.600%,34% .3%,47% 2.400%,61% .4%,74% 2.800%,88% .2%,100% 2.300%,100% 100%,0 100%);transform:translateY(100%)} .sombra{background:linear-gradient(0deg,rgba(43,33,24,.5),rgba(43,33,24,.1))} .cielo i{right:-8%;width:44vw;opacity:.9} .gain__c{width:100%;margin:auto 0 0;padding:15vh 20px 22px} .gain__c p{font-size:17px} .billet{width:min(100%,calc((100vh - 420px)*2.0516));margin:18px 0 18px} #codef,.gain__b{flex-direction:column;gap:10px} .gain__c input,.plein,.vide{flex:none;width:100%;min-height:54px;height:54px} .gain__c #codem{font-size:15px;margin-top:10px} .gana{gap:6px 16px}
+  }
+  /* telephone couche, fenetre basse */
+  @media (max-height:520px) and (min-width:560px){
+    .hoja{padding:14px 22px 16px} .hoja h2{font-size:34px} .hoja>p{display:none} .pasos,.pasos.dos{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 12px} .pasos.dos{grid-template-columns:repeat(2,minmax(0,1fr))} .pasos li{grid-template-columns:minmax(0,1fr);padding:7px 7px 10px} .vue{height:84px} .pasos h3{margin:7px 5px 0;font-size:18px} .pasos li p{margin:2px 5px 0;font-size:13.5px;line-height:1.25} .hoja .plein{min-height:46px;font-size:21px}
+    #gain .cielo{width:100%;inset:0;height:auto;clip-path:none;transform:none} .cielo i{display:none} .gain__c{width:100%;padding:14px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px;align-content:center;margin:auto 0} .gain__c>*{grid-column:2} .gana h2{font-size:32px} .gana .rec{font-size:24px} .billet{grid-column:1;grid-row:1/span 7;align-self:center;width:92%;min-width:0;margin:0} .gain__c #gain-mot{margin:6px 0 12px;font-size:16px} #codef,.gain__b{flex-direction:column;gap:8px} .gain__c input,.plein,.vide{flex:none;width:100%;height:46px;min-height:46px}
+  }
+  @media (prefers-reduced-motion:reduce){ #gain,#gain .cielo,.gain__c,#codeval.ecrit,.hoja,#regles{transition-duration:.01s!important;transition-delay:0s!important} }
+</style>
+<link rel="stylesheet" href="../../luz/juego.css?v=0acac241">
+</head>
+<body class="lit">
+<div id="scene"></div>
+<div id="impact" aria-hidden="true"></div>
+
+<div id="ticketbox">
+  <div class="ticket">
+    <div class="tete"><h1 id="titre" data-t="jima">La jima</h1><span class="val" id="compte">0</span></div>
+    <p id="sous" data-t="jima_mot">Coupez chaque penca au ras de la piña.</p>
+    <div id="barres"><i class="b0"></i><i class="b1"></i><i class="b2"></i></div>
+    <p id="verdict"></p>
+  </div>
+</div>
+
+<div id="geste" aria-hidden="true"><span class="trait"></span><span class="fleche"></span><span class="main"></span></div>
+<button class="rond" id="plein" type="button" aria-label="Plein écran" data-aria="plein"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="rond" id="comment" type="button" aria-label="Comment on joue" data-aria="regles">?</button>
+<p id="aide" data-t="jima_aide">Glissez la coa en travers des pencas</p>
+
+<section id="regles" class="vu" role="dialog" aria-modal="true" aria-labelledby="regles-titre">
+  <div class="hoja">
+    <h2 id="regles-titre" data-t="jima">La jima</h2>
+    <p data-t="regles_mot">Dégagez le cœur de l’agave, comme au champ.</p>
+    <ol class="pasos" id="pasos">
+      <li><div class="vue" aria-hidden="true"><i class="v-ho"></i><i class="v-ho"></i><i class="v-ho"></i><span class="v-ag"></span><span class="v-li"></span><span class="v-ma"></span></div><div><h3 data-t="r1">Coupez</h3><p data-t="r1_mot">Glissez en travers des pencas, le plus près possible de la piña.</p></div></li>
+      <li><div class="vue" aria-hidden="true"><span class="v-pi"><svg viewBox="0 0 100 112"><path d="M50 3C76 3 96 28 96 60S78 109 50 109 4 92 4 60 24 3 50 3z" fill="#F3EAD2"/><g fill="none" stroke="#8FA06A" stroke-width="3.4"><path d="M14 30 78 98M32 12l60 64M54 4l42 46M6 54l46 54M86 30 22 98M68 12 8 76M46 4 4 50M94 54l-46 54"/></g></svg></span><span class="v-ti"></span><span class="v-fl"></span></div><div><h3 data-t="r2">Tirez</h3><p data-t="r2_mot">Plus une penca ? Tirez vers le haut : la piña sort de terre.</p></div></li>
+      <li id="paso3"><div class="vue" aria-hidden="true"><span class="v-re"><span class="rec" data-rec></span></span></div><div><h3 data-t="r3">Gagnez</h3><p data-t="r3_mot">10 % sur votre commande. Un code par joueur.</p></div></li>
+    </ol>
+    <button class="plein" id="jouer" type="button" data-t="jouer">Jouer</button>
+  </div>
+</section>
+
+<section id="gain" aria-labelledby="gain-titre" aria-hidden="true">
+  <div class="sombra"></div><div class="cielo" aria-hidden="true"><i></i></div>
+  <div class="gain__c">
+    <div class="gana"><h2 id="gain-titre" data-t="gain">Votre code</h2><span class="rec" id="rec-gain" data-rec aria-hidden="true"></span></div>
+    <p id="gain-mot" data-t="gain_mot">10 % sur votre commande, une seule fois par joueur.</p>
+    <div class="billet" lang="es"><img src="../../img/etiquette/jeu_olive_1200.webp" srcset="../../img/etiquette/jeu_olive_800.webp 800w, ../../img/etiquette/jeu_olive_1200.webp 1200w, ../../img/etiquette/jeu_olive_1800.webp 1800w" sizes="(max-width:720px) 114vw, 690px" width="2600" height="1413" alt="Hecho en México. La jima. A. angustifolia (Espadín). Villa Sola de Vega, Oaxaca. Un código, un pedido, 10 %. Código."><output id="codeval" for="codemail"></output></div>
+    <form id="codef" novalidate><input id="codemail" type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" data-t="adresse" placeholder="Adresse électronique"><button class="plein" type="submit" data-t="recevoir">Recevoir mon code</button></form>
+    <div class="gain__b" id="gain-b" hidden><a class="plein" id="codelien" href="../../../commande.html" target="_top" data-t="acheter">Acheter avec mon code</a><button class="vide" id="copier" type="button" data-t="copier">Copier le code</button></div>
+    <p id="codem" role="status" data-t="lettre">Cette adresse sera inscrite à notre newsletter.</p>
+    <button id="rejouer" type="button" data-t="rejouer">Rejouer</button>
+  </div>
+</section>
+
+<div id="chargement">
+  <p data-t="charge">On affûte.</p>
+  <div class="barre"><i></i></div>
+</div>
+<script>
+/* pas de 3D dans ce navigateur, ou un fichier qui n'arrive pas : on le dit, au lieu de laisser « On affute. » */
+(function(){ var c = document.getElementById('chargement'), ok = false;
+  function non(){ if(c.classList.contains('parti')) return; var l = 'fr', p = c.querySelector('p'); try{ l = (parent.siteChrome && parent.siteChrome.langue()) || new URLSearchParams(location.search).get('lang') || 'fr'; }catch(e){}
+    p.removeAttribute('data-t'); p.textContent = { es:'Su navegador no puede mostrar este juego. Pruebe con otro.', en:'Your browser cannot show this game. Try another one.' }[l] || 'Votre navigateur ne peut pas afficher ce jeu. Essayez avec un autre.'; p.style.cssText = 'padding:0 24px;max-width:26em;text-align:center;font:400 19px/1.5 var(--serif);color:#2B2118;text-shadow:none'; c.querySelector('.barre').style.display = 'none'; }
+  addEventListener('error', function(e){ if(e.target === window || e.target.tagName === 'SCRIPT') non(); }, true);
+  try{ ok = !!document.createElement('canvas').getContext('webgl2'); }catch(e){} if(!ok) non(); })();
+</script>
+<script type="module" src="jeu.js?v=20261231a"></script>
+</body></html>

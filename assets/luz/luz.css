@@ -1,0 +1,396 @@
+/* LUZ: the light of the house on the site as it is. This sheet comes after the others and only adds: the white wall, the relief
+   of the words, the paper of the tickets, the scenes of the bottles. --lx and --ly say where the shadows fall (escenas.js moves them). */
+@font-face{font-family:"Casa";src:url(../fonts/titre/IvresseTitre-Regular.woff2) format("woff2"),url(../fonts/titre/IvresseTitre-Regular.otf) format("opentype");font-display:swap}
+:root{--lx:.94;--ly:.42;--letra:"Casa","Ivresse Titre",serif;--lento:cubic-bezier(.22,.7,.2,1);
+ /* the paper of the label of El Registro. The sheet is a little curved: it is lighter where it faces the window */
+ --papel:#F8DEB2;--grano:url(papel.webp);
+ --curva:linear-gradient(101deg,rgba(255,251,238,.36),rgba(255,251,238,.13) 30%,rgba(255,251,238,0) 54%,rgba(122,74,26,.06) 80%,rgba(122,74,26,.17));
+ /* its cut: the three notches of the label, at each end */
+ --corte:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 60' preserveAspectRatio='none'%3E%3Cpath d='M1.8 0H12V60H1.8Q0 60 0 58.2V55C3.3 55 5.6 53.1 5.6 50.8V49.2C5.6 46.9 3.3 45 0 45V35C3.3 35 5.6 33.1 5.6 30.8V29.2C5.6 26.9 3.3 25 0 25V15C3.3 15 5.6 13.1 5.6 10.8V9.2C5.6 6.9 3.3 5 0 5V1.8Q0 0 1.8 0Z'/%3E%3C/svg%3E") 0 0/12px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 60' preserveAspectRatio='none'%3E%3Cpath transform='matrix(-1 0 0 1 12 0)' d='M1.8 0H12V60H1.8Q0 60 0 58.2V55C3.3 55 5.6 53.1 5.6 50.8V49.2C5.6 46.9 3.3 45 0 45V35C3.3 35 5.6 33.1 5.6 30.8V29.2C5.6 26.9 3.3 25 0 25V15C3.3 15 5.6 13.1 5.6 10.8V9.2C5.6 6.9 3.3 5 0 5V1.8Q0 0 1.8 0Z'/%3E%3C/svg%3E") 100% 0/12px 100% no-repeat,linear-gradient(#000 0 0) 50% 0/calc(100% - 23px) 100% no-repeat}
+
+/* the white wall: two sheets of the same plaster that never meet at the same place, so that nothing repeats */
+.muro,.tres{background:#fff url(pared.webp) 0 0/944px 784px}
+.tres__fijo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(pared.webp) 0 0/944px 784px}
+.muro,.tres{position:relative}
+
+/* ---- words that stand off the wall: the shadow starts at the foot of the letter, then opens and fades */
+.rel{text-shadow:
+ calc(var(--lx)*.009em) calc(var(--ly)*.011em) .004em rgba(42,37,28,.55),
+ calc(var(--lx)*.022em) calc(var(--ly)*.027em) .014em rgba(52,47,38,.26),
+ calc(var(--lx)*.050em) calc(var(--ly)*.060em) .040em rgba(62,57,48,.17),
+ calc(var(--lx)*.095em) calc(var(--ly)*.112em) .085em rgba(70,65,56,.13),
+ calc(var(--lx)*.160em) calc(var(--ly)*.185em) .160em rgba(78,73,64,.11)}
+.rel-s{filter:drop-shadow(calc(var(--lx)*1px) calc(var(--ly)*1.2px) .4px rgba(42,37,28,.40)) drop-shadow(calc(var(--lx)*3px) calc(var(--ly)*3.4px) 2.4px rgba(62,57,48,.20)) drop-shadow(calc(var(--lx)*7px) calc(var(--ly)*8px) 6px rgba(74,69,60,.16))}
+
+/* every piece of paper: the light that the hand brings (--mx --my --mano, papel.js), and what it throws on the wall, its own thickness first, then a shadow that opens as the sheet stands off (--al) */
+@property --mano{syntax:"<number>";inherits:true;initial-value:0}
+:is(.boleto,.photo-bouton,.trio__bouton,.b2-bouton,.b-plein,.b-vide,.bouton,.camp__pastille,.scene__lien,.b2-barre__b,.bb__b,[data-res-ajouter],.porte__b,.b2-opt,.qte__b,.rub,.motif__c,.recu){--al:1;--mx:50%;--my:50%;--mano:0;
+ --brillo:radial-gradient(150px 110px at var(--mx) var(--my),rgba(255,253,244,calc(.72*var(--mano))),rgba(255,253,244,0) 72%);
+ --hoja:var(--brillo),var(--curva),var(--grano) 0 0/256px,var(--papel);
+ --pesa:drop-shadow(.4px .7px 0 #B58B50) drop-shadow(calc(var(--lx)*1px*var(--al)) calc(var(--ly)*2px*var(--al)) .6px rgba(46,42,33,.36)) drop-shadow(calc(var(--lx)*5px*var(--al)) calc(var(--ly)*9px*var(--al)) calc(4px*var(--al)) rgba(52,48,40,.24)) drop-shadow(calc(var(--lx)*12px*var(--al)) calc(var(--ly)*20px*var(--al)) calc(11px*var(--al)) rgba(60,56,48,.17));
+ --cae:.4px .7px 0 #B58B50,calc(var(--lx)*1px) calc(var(--ly)*2px) 1px rgba(46,42,33,.32),calc(var(--lx)*4px) calc(var(--ly)*7px) 6px rgba(52,48,40,.19),calc(var(--lx)*8px) calc(var(--ly)*14px) 14px rgba(60,56,48,.13)}
+/* ---- the ticket: the paper of the label, cut with its notches. Under the hand it leaves the wall, turns a little towards it and catches the light (papel.js) ; pressed, it goes back flat */
+.boleto{position:relative;display:inline-block;color:#2B2118!important;text-decoration:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;min-height:0!important;width:auto!important;height:auto!important;font:400 19px/1 var(--letra)!important;letter-spacing:.055em!important;text-transform:none!important;text-indent:0!important;text-shadow:0 .7px 0 rgba(255,249,232,.75);cursor:pointer;-webkit-tap-highlight-color:transparent;
+ filter:var(--pesa);transition:translate .45s var(--lento),filter .45s var(--lento),opacity .3s,--mano .4s linear}
+.boleto>span{position:relative;display:block;padding:21px 46px 19px;white-space:nowrap;text-align:center}
+.boleto::before{content:"";position:absolute;inset:0;background:var(--brillo),var(--curva),var(--grano) 0 0/256px,var(--papel);background-blend-mode:normal,normal,multiply,normal;-webkit-mask:var(--corte);mask:var(--corte)}
+.boleto::after{content:"";position:absolute;inset:7px 15px;border:1px solid #2b21187a;border-radius:1px;pointer-events:none}
+@media (hover:hover){.boleto:hover{translate:0 -4px;--al:1.9;--mano:1}}
+.boleto:active{translate:0 1px;--al:.35;transition-duration:.09s}
+.boleto:focus-visible{outline:2px solid #A63D24;outline-offset:5px}
+
+/* ==== the whole site ==== */
+/* two fonts, for everyone. The serif of the site for all that is read: Apple computers have it, the others get one of the same build, set to the same width.
+   The letters of the family for the name, the tickets and the buttons. */
+@font-face{font-family:"Casa Texto";src:url(../fonts/literata.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap;size-adjust:95.1%;ascent-override:109%;descent-override:35%;line-gap-override:0%}
+@font-face{font-family:"Casa Texto";src:url(../fonts/literata-i.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap;size-adjust:95.1%;ascent-override:109%;descent-override:35%;line-gap-override:0%}
+:root{--serif:"Iowan Old Style","Casa Texto",Georgia,serif;--slab:var(--serif)}
+
+:root:root :is(.nav__marque,.nav__marque *,.mm__marque,.mm__marque *){font-family:var(--letra)!important;font-weight:400!important;text-transform:none!important;letter-spacing:.045em!important}
+:root:root:root:root .nav__marque,:root:root:root:root .nav__marque *{font-size:clamp(17px,calc(17px + (100vw - 1001px)*.0145),22.5px)!important}
+:root:root:root:root .nav__lien .nav__mot{font-size:inherit!important}
+@media (max-width:1000px){:root:root:root:root :is(.nav__marque,.mm__marque),:root:root:root:root :is(.nav__marque,.mm__marque) *{font-size:clamp(17px,5.4vw,21px)!important}}
+
+/* La Tierra and La Siembra: the two pages of the field, each with its plant, in its own green (papel.js draws them) */
+:root:root .nav__d .nav__lien--droite{display:inline-flex;align-items:center;gap:8px;font-size:clamp(12.5px,calc(12.5px + (100vw - 1000px)*.0041),14.4px)}
+:root:root .nav__planta{display:block;flex:none;width:25px;height:25px;margin:-6px 0 -5px;color:var(--c,#58705A);filter:drop-shadow(.6px .8px .3px rgba(50,44,24,.30)) drop-shadow(2px 2.6px 1.6px rgba(60,54,34,.20));transition:translate .45s var(--lento)}
+.nav__planta svg{display:block;width:100%;height:100%;max-width:none!important;overflow:visible;fill:currentColor}
+@media (hover:hover){:root:root .nav__d .nav__lien--droite:hover .nav__planta{translate:0 -1.5px}}
+@media (max-width:1000px){:root:root .nav__d .nav__lien--droite{display:none}}
+@media (max-width:1300px){:root:root .nav__d .nav__lien--second{display:none}}
+
+/* the white wall lies under every page ; every block lets it through, white everywhere: no peach, no sage on it */
+body{background:#fff url(pared.webp) 0 0/944px 784px}
+:root:root :is(.pied,.scene--premiere,.scene__fond--papier,.camp,.commander__vente,.affiche,.suite,.duo,.agaves,.trio,.trio__ecran,.trio__flacon,.b2-quiz__g,.carton,.regis,.annees,.billets,.bande,.gens,.lot-fiche):not(.scene--sombre,.scene--photo-cru){background-color:transparent!important}
+html:root:root{--ciel:none}
+:root:root .champ{background:linear-gradient(180deg,rgba(254,250,243,0) 0%,#FEFAF3 40%,#FBEBD6 70%,#F6DDBB 100%)!important}
+:root:root :is(.section--creme,.commander,.caisse,.b2-quiz__g,.b2-carte,.affiche--creme,.cmd__recap,.scene--court){background:none!important}
+
+:root:root #grille-bouteilles .grille__c,:root:root #grille-bouteilles .grille__c *{background-color:transparent!important}
+
+/* ---- every button is a piece of the same paper. Straight edges here ; the notches stay on what one buys */
+:root:root :is(.photo-bouton,.trio__bouton,.b2-bouton,.b-plein,.b-vide,.bouton,.camp__pastille,.scene__fond--porte ~ .scene__texte .scene__lien,.b2-barre__b,.bb__b,[data-res-ajouter]):not(.boleto){
+ position:relative;isolation:isolate;overflow:visible;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#2B2118!important;opacity:1;
+ display:inline-flex;align-items:center;justify-content:center;width:auto!important;min-width:0!important;max-width:100%;height:auto!important;min-height:0!important;padding:17px 32px 15px!important;
+ font:400 17px/1.15 var(--letra)!important;letter-spacing:.05em!important;text-indent:0!important;text-transform:none!important;text-decoration:none!important;text-align:center;white-space:nowrap;cursor:pointer;
+ text-shadow:0 .7px 0 rgba(255,249,232,.75)!important;filter:var(--pesa);transition:translate .45s var(--lento),filter .45s var(--lento),opacity .3s,--mano .4s linear}
+:root:root :is(.photo-bouton,.trio__bouton,.b2-bouton,.b-plein,.b-vide,.bouton,.camp__pastille,.scene__fond--porte ~ .scene__texte .scene__lien,.b2-barre__b,.bb__b,[data-res-ajouter]):not(.boleto)::before{
+ content:"";position:absolute;inset:0;height:auto;width:auto;z-index:-2;transform:none;animation:none;transition:none;border-radius:2px;
+ background:var(--brillo),var(--curva),var(--grano) 0 0/256px,var(--papel);background-blend-mode:normal,normal,multiply,normal;-webkit-mask:none;mask:none}
+:root:root :is(.photo-bouton,.trio__bouton,.b2-bouton,.b-plein,.b-vide,.bouton,.camp__pastille,.scene__fond--porte ~ .scene__texte .scene__lien,.b2-barre__b,.bb__b,[data-res-ajouter]):not(.boleto)::after{content:"";position:absolute;inset:6px;width:auto;height:auto;z-index:-1;border:1px solid #2b21186b;border-radius:1px;background:none;pointer-events:none;transform:none;opacity:1}
+@media (hover:hover){
+:root:root :is(a:hover .photo-bouton,.trio__bouton:hover,.b2-bouton:hover,.b-plein:hover,.b-vide:hover,.bouton:hover,.camp__pastille:hover,.scene__fond--porte ~ .scene__texte .scene__lien:hover,.b2-barre__b:hover,.bb__b:hover,[data-res-ajouter]:hover):not(.boleto,.est-inactif,[disabled]){translate:0 -4px;--al:1.9;--mano:1;color:#2B2118!important;background:none!important;opacity:1}
+:root:root :is(a:hover .photo-bouton,.trio__bouton:hover,.b2-bouton:hover,.b-plein:hover,.b-vide:hover,.bouton:hover,.camp__pastille:hover,.scene__fond--porte ~ .scene__texte .scene__lien:hover,.b2-barre__b:hover,.bb__b:hover,[data-res-ajouter]:hover):not(.boleto,.est-inactif,[disabled])::before{transform:none;background-position:0 0}
+}
+:root:root :is(a:active .photo-bouton,.trio__bouton:active,.b2-bouton:active,.b-plein:active,.b-vide:active,.bouton:active,.camp__pastille:active,.b2-barre__b:active,.bb__b:active):not(.est-inactif,[disabled]){translate:0 1px;--al:.35;transition-duration:.09s}
+:root:root :is(.b-plein,.b-vide,.b2-bouton,.trio__bouton):is([disabled],.est-inactif):not(.boleto){opacity:.55!important;--al:.4;cursor:default}
+/* what one buys: the ticket and its notches */
+:root:root :is([data-ajouter],.commander__b,#continuer,#payer,.pnr__b,.b2-barre__b,[data-res-ajouter]):not(.boleto){padding:19px 40px 17px!important;font-size:18px!important}
+:root:root :is([data-ajouter],.commander__b,#continuer,#payer,.pnr__b,.b2-barre__b,[data-res-ajouter]):not(.boleto)::before{border-radius:0;-webkit-mask:var(--corte);mask:var(--corte)}
+:root:root :is([data-ajouter],.commander__b,#continuer,#payer,.pnr__b,.b2-barre__b,[data-res-ajouter]):not(.boleto)::after{inset:7px 14px}
+
+/* the campaign pages: the button keeps its place, at the right end of its line */
+@media (min-width:861px){:root:root .camp__objet :is(.camp__pastille,#nada):not(.boleto,.camp__pastille--grande){position:absolute!important}}
+
+:root:root .camp__fin :is(.camp__pastille--grande,#nada):not(.boleto){top:auto!important;right:auto!important;justify-self:center}
+:root:root .pied__legal,:root:root .pied__legal *{letter-spacing:0!important}
+:root:root .camp__enonce{line-height:1.45!important;max-width:30em;text-wrap:balance}
+
+/* ---- the small pieces of the same paper: the answers of the three questions, less and more, the filter that is on */
+
+:root:root :is(.b2-opt,.qte__b,.rub[aria-pressed="true"]){background:var(--hoja)!important;background-blend-mode:normal,normal,multiply,normal!important;border:0!important;border-radius:1px!important;color:#2B2118!important;box-shadow:var(--cae)!important}
+:root:root .b2-opt{position:relative}
+:root:root .b2-opt::after{content:"";position:absolute;inset:6px;border:1px solid #2b211859;pointer-events:none}
+:root:root :is(.b2-opt,.qte__b){translate:0 0;transition:translate .35s var(--lento),transform .6s cubic-bezier(.3,1.45,.45,1) calc(var(--i,0)*80ms),opacity .3s ease!important}
+@media (hover:hover){:root:root :is(.b2-opt,.qte__b:not([disabled])):hover{translate:0 -2px;--mano:1}}
+:root:root :is(.b2-opt:active,.b2-opt.est-choisi,.qte__b:active){translate:0 1px;box-shadow:0 1px 1px rgba(50,44,34,.36)!important}
+:root:root .qte__b[disabled]{opacity:.45;box-shadow:none!important}
+:root:root :is(.b2-opt,.qte__b,.rub):focus-visible{outline:2px solid #A63D24!important;outline-offset:3px}
+:root:root .rub{border-radius:1px!important}
+:root:root .rub[data-r][aria-pressed="true"]:not([data-r="tout"])::before{background:var(--rc)!important}
+:root:root :is(.b2-barre__choix,.b2-barre__choix button){border-radius:2px!important}
+
+:root:root :is(.cmd__recap,.cmd__img) img{mix-blend-mode:multiply}
+/* writing to the house: the subject one picks becomes a paper ; the answer is one too */
+:root:root .motif__c{position:relative;background:none!important;border:1px solid rgba(43,33,24,.30)!important;border-radius:2px;top:0;transition:top .35s var(--lento),border-color .25s,box-shadow .35s}      /* top, not translate: the white of the small bottles must melt into the wall */
+:root:root :is(.motif,.flacon) input:checked+.motif__c,:root:root .recu{background:var(--hoja)!important;background-blend-mode:normal,normal,multiply,normal!important;border-color:transparent!important;box-shadow:var(--cae)!important}
+:root:root .motif input:checked+.motif__c::after,:root:root .flacon input:checked+.motif__c::after{content:"";position:absolute;inset:5px;border:1px solid #2b21186b;border-radius:1px;pointer-events:none}
+@media (hover:hover){:root:root :is(.motif,.flacon):hover .motif__c{top:-2px;border-color:var(--encre)!important}:root:root :is(.motif,.flacon):hover input:checked+.motif__c{border-color:transparent!important}}
+:root:root :is(.missive__l,.motif__c b,.recu p){font-size:19px!important}:root:root :is(.motif__c span,.manque__m,.recu__b){font-size:15px!important}:root:root .recu h3{font-size:var(--s2)!important}
+
+/* the question at the door: the same wall, two papers */
+:root:root .porte{background:#fff url(pared.webp) 0 0/944px 784px}
+:root:root .porte__b{position:relative;border:0!important;border-radius:1px;padding:18px 36px 16px!important;min-width:112px;min-height:0;text-align:center;color:#2B2118!important;background:var(--hoja)!important;background-blend-mode:normal,normal,multiply,normal!important;box-shadow:var(--cae)!important;
+ font:400 18px/1.1 var(--letra)!important;letter-spacing:.05em!important;text-transform:none!important;text-indent:0!important;translate:0 0;transition:translate .35s var(--lento),box-shadow .35s var(--lento)}
+:root:root .porte__b::after{content:"";position:absolute;inset:6px;width:auto;height:auto;border:1px solid #2b211873;pointer-events:none;transform:none;background:none;opacity:1}
+@media (hover:hover){:root:root .porte__b:hover{translate:0 -3px;--mano:1}}
+:root:root .porte__b:active{translate:0 1px;box-shadow:0 1px 1px rgba(50,44,34,.36)!important}
+:root:root .porte__b:focus-visible{outline:2px solid #A63D24;outline-offset:4px}
+
+/* ---- on a telephone the papers are smaller, and their words always stay inside the line */
+@media (max-width:480px){
+:root:root :is(.photo-bouton,.trio__bouton,.b2-bouton,.b-plein,.b-vide,.bouton,.camp__pastille,.bb__b):not(.boleto){padding:16px 22px 14px!important;font-size:16px!important}
+:root:root :is([data-ajouter],.commander__b,#continuer,#payer,.pnr__b,[data-res-ajouter]):not(.boleto){padding:17px 30px 15px!important;font-size:17px!important}
+:root:root :is(.photo-bouton,.trio__bouton,.b2-bouton,.b-plein,.b-vide,.bouton,.camp__pastille,.bb__b,[data-res-ajouter]):not(.boleto){white-space:normal!important;text-wrap:balance;line-height:1.25!important}
+:root:root .grille .fiche__commande{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;width:auto;height:auto}
+:root:root .grille .fiche__commande :is([data-ajouter],#nada){flex:none!important}
+:root:root .barre-achat :is(.b-plein,.bb__b,[data-ajouter],#nada):not(.boleto){padding:15px 28px 13px!important}
+}
+@media (max-width:1000px){
+:root:root .b2-barre .b2-barre__choix{flex:none}
+:root:root .b2-barre :is(.b2-barre__b,#nada):not(.boleto){flex:1 1 0;min-width:0!important;padding:8px 14px 6px!important;font-size:13px!important;line-height:1.12!important;letter-spacing:.03em!important;white-space:normal;min-height:44px!important}
+:root:root .b2-barre :is(.b2-barre__b,#nada):not(.boleto)::after{inset:4px 9px}
+}
+@media (max-width:360px){:root:root .porte__b{padding:15px 30px 13px!important;min-width:104px}:root:root .fiche__vendre :is([data-ajouter],#nada):not(.boleto){font-size:16px!important;padding:17px 20px 15px!important}:root:root .fiche__vendre :is([data-ajouter],#nada):not(.boleto)::after{inset:6px 10px}:root:root .b2-barre .b2-barre__choix button{font-size:12.4px!important;letter-spacing:-.01em}:root:root .b2-barre :is(.b2-barre__b,#nada):not(.boleto){font-size:12.5px!important;letter-spacing:.015em!important;padding:8px 12px 6px!important}:root:root .b2-barre :is(.b2-barre__b,#nada):not(.boleto)::after{inset:4px 8px}}
+
+/* ---- words cut out of the wall: only the big title of a page, and only where there is a wall behind it */
+:root :is(main h1,main h2,.fiche__autres2>.kicker,.boite p.kicker,.boite>.kicker,.vente__nom,.affiche__titre,.trio__noms a.est-la,.caisse__titre,.perdu__code,.camp__nom,.st-lettre h2,.grille__nom,.b2-res__nom,.volet__mot strong,.caisse__f>p.kicker,.caisse p.kicker,.ouverture__m>p.kicker):not(.sr,.scene--photo-cru *,.ouverture *){text-shadow:
+ calc(var(--lx)*.009em) calc(var(--ly)*.011em) .004em rgba(42,37,28,.55),calc(var(--lx)*.022em) calc(var(--ly)*.027em) .014em rgba(52,47,38,.26),calc(var(--lx)*.050em) calc(var(--ly)*.060em) .040em rgba(62,57,48,.17),calc(var(--lx)*.095em) calc(var(--ly)*.112em) .085em rgba(70,65,56,.13),calc(var(--lx)*.160em) calc(var(--ly)*.185em) .160em rgba(78,73,64,.11)}
+/* the seal at the foot of every page: the size of a real seal, in ink */
+:root:root .pied .pied__sceau{--w:clamp(238px,19.4vw,286px);color:var(--encre)!important;opacity:1!important;margin-top:calc(var(--w)*-.05)!important;margin-bottom:calc(var(--w)*.03)!important}
+:root :is(.pied__sceau,.heros-vente__sceau){filter:drop-shadow(calc(var(--lx)*1px) calc(var(--ly)*1.2px) .4px rgba(42,37,28,.40)) drop-shadow(calc(var(--lx)*3px) calc(var(--ly)*3.4px) 2.4px rgba(62,57,48,.20)) drop-shadow(calc(var(--lx)*7px) calc(var(--ly)*8px) 6px rgba(74,69,60,.16))}
+/* white titles on a photo: the same relief, under the light of the photo */
+:root :is(.suivante__m strong,.b2-heros__mot h1,.marche__ecran h1,.campagne__titre,.ouverture__m h2.scene__titre,main h1:has(>span),.four__c h2,.marche__suite h2,.scene__texte p.scene__kicker:not(.ouverture__l)):not(.ciel__mot,.caisse *,.regis *){text-shadow:.007em .009em .005em rgba(0,0,0,.46),.020em .026em .018em rgba(0,0,0,.28),.052em .068em .055em rgba(0,0,0,.22),.115em .150em .140em rgba(0,0,0,.20)}
+/* the line of the newsletter is a title too, in ink */
+:root:root .pied .st-lettre h2{color:var(--encre)!important;letter-spacing:-.012em!important}
+/* the dark blocks are painted walls too: the same plaster under the colour, and the light that comes from the left */
+:root:root :is(.four,.four__c,.ecrire2,.campagne:not(:has(>picture,>img,video))){background-image:linear-gradient(104deg,rgba(255,247,214,.15),rgba(255,247,214,.03) 38%,rgba(0,0,0,.16)),url(pared.webp),url(pared.webp),url(pared.webp),url(pared.webp),url(pared.webp)!important;background-size:100% 100%,944px 784px,944px 784px,944px 784px,944px 784px,944px 784px!important;background-blend-mode:normal,multiply,multiply,multiply,multiply,multiply!important}
+/* « Les autres bouteilles »: a title like the name of the bottle, one size under it */
+:root:root .fiche__autres2>p.kicker{font-family:var(--serif)!important;font-size:var(--s3)!important;line-height:1.1!important;letter-spacing:-.015em!important;color:var(--encre)!important;margin:0 0 clamp(20px,4svh,40px)!important}
+/* El Ritual: the letters stand on the wall of the photo, under the photo's own sun (from the upper left) */
+:root .ecran__titre,:root .scene__fond--porte ~ .scene__texte .scene__kicker{color:#FFF8EC!important;text-shadow:
+ -.5px -.6px 0 #fff,.6px .7px 0 #d9b48e,1.2px 1.5px 0 #b98556,.020em .026em .012em rgba(120,52,14,.62),.045em .058em .034em rgba(140,62,18,.42),.085em .110em .070em rgba(150,70,22,.30),.140em .180em .130em rgba(158,78,28,.22)!important}
+
+/* ---- one bottle, three labels */
+.bot{position:relative;display:block;aspect-ratio:616/1348;height:100%}
+:root:root .bot__v{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;object-fit:fill!important;aspect-ratio:auto!important;margin:0!important;display:block!important;transform:none!important;mix-blend-mode:normal!important}
+:root:root .bot__et{position:absolute!important;inset:auto!important;left:16.883%!important;top:77.893%!important;width:67.857%!important;height:14.837%!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;object-fit:fill!important;aspect-ratio:auto!important;transform:none!important;mix-blend-mode:normal!important;display:block!important;opacity:1;transition:opacity .5s var(--lento)}
+:root:root .bot__et[hidden]{opacity:0}
+.piedra{background:url(piedra_1100.webp) 100% 0/100% 100% no-repeat;aspect-ratio:5.459;--tapa:0.5459}
+@media (min-width:1100px),(min-resolution:1.5dppx){.piedra{background-image:url(piedra_2200.webp)}}
+.luz-hoja{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none;opacity:0;transition:opacity 1.1s var(--lento)}
+.luz-hoja--ya{opacity:1}
+
+/* ---- the home: three bottles, one wall, one day */
+.tres{height:340svh}
+/* the pinned piece is half as wide as the screen and the scene hangs from it at full width: a pinned piece as wide as the screen makes Safari paint
+   a plain band under its bar, on the whole page (seen with check_edges.py) */
+.tres__pin{position:sticky;top:0;width:50%;height:100svh;min-height:520px}
+.tres__fijo{position:absolute;left:0;top:0;width:200%;height:100%;overflow:clip;isolation:isolate;--bh:min(65svh,46vw)}
+.tres--una>.tres__fijo{height:100svh;min-height:520px}
+.tres__piedra{position:absolute;left:0;width:45vw;bottom:6svh}
+.tres__bot{position:absolute;left:27vw;translate:-50% 0;bottom:calc(6svh + 45vw/5.459*.485 - var(--bh)*.029);height:var(--bh);display:block;-webkit-tap-highlight-color:transparent}
+.tres__x{position:absolute;left:54vw;right:var(--marge);top:calc(var(--tete-h,90px)*.5);height:100%;display:flex;flex-direction:column;justify-content:center}
+.tres__sello svg{display:block;height:clamp(72px,calc(100svh - 594px),178px)!important;width:auto!important;aspect-ratio:458/490;margin:0 0 clamp(14px,3svh,30px)!important;color:var(--encre);overflow:visible}
+.tres__ts{display:grid}
+.tres__t{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;opacity:0;translate:0 14px;transition:opacity .32s,translate .5s var(--lento),visibility 0s .32s}
+.tres__t.ya{visibility:visible;opacity:1;translate:0 0;transition:opacity .55s .16s,translate .8s .12s var(--lento),visibility 0s}
+.tres__t.se-fue{translate:0 -14px}
+.tres__n{font-size:clamp(3.4rem,7.4vw,7.5rem)!important;line-height:.95!important;letter-spacing:-.03em;font-weight:400;margin:0!important;color:var(--encre)}
+.tres__k{font-size:var(--s2);line-height:1.25;margin:calc(var(--u)*2) 0 0;color:var(--encre)}
+.tres__l{font-size:var(--s0);margin:6px 0 0;color:var(--brun)}
+.tres__d{font-size:var(--s0);line-height:1.55;max-width:34ch;margin:calc(var(--u)*2) 0 0;color:var(--encre)}
+.tres__c{font-size:var(--s0);margin:calc(var(--u)*2) 0 0;color:var(--brun)}
+.tres .boleto{margin-top:calc(var(--u)*4)}
+/* on a telephone: the bottle takes the room the words leave, the ticket is always on the screen */
+@media (max-width:860px) and (orientation:portrait),(max-width:559px){
+.tres{height:310svh}
+.tres__pin,.tres--una>.tres__fijo{min-height:480px}
+.tres__fijo{display:grid;grid-template-rows:calc(var(--tete-h,64px) + 1.6svh) minmax(120px,1fr) auto;grid-template-columns:100%;padding-bottom:max(14px,2.6svh)}
+.tres__bot{position:relative;grid-area:2/1;left:43%;top:auto;bottom:auto;height:100%;max-height:min(58svh,520px);align-self:end;justify-self:start;z-index:1}
+.tres__piedra{position:relative;grid-area:2/1;width:80vw;bottom:auto;align-self:end;translate:0 calc(80vw/5.459*.50);height:calc(80vw/5.459);aspect-ratio:auto}
+.tres__x{position:relative;grid-area:3/1;left:auto;right:auto;top:auto;height:auto;display:block;padding:calc(80vw/5.459*.50 + clamp(8px,1.9svh,20px)) var(--marge) 0}
+.tres__sello{display:none}
+.tres__t{display:grid;grid-template-columns:auto 1fr;align-content:end}
+.tres__t>*{grid-column:1/3}
+.tres__n{font-size:clamp(2.55rem,13.4vw,5rem)!important}
+.tres__k{font-size:clamp(1.1rem,4.9vw,1.5rem);margin-top:clamp(5px,1svh,9px)}
+.tres__l{margin-top:1px;font-size:clamp(.95rem,4vw,1.05rem)}
+.tres__d{font-size:clamp(.95rem,4.1vw,1.12rem);line-height:1.4;margin-top:clamp(5px,1.2svh,12px);max-width:none}
+.tres .tres__c{grid-column:2;grid-row:5;align-self:center;margin:clamp(10px,2.2svh,22px) 0 0 18px;font-size:clamp(.95rem,4vw,1.05rem)}
+.tres .boleto{grid-column:1;grid-row:5;margin-top:clamp(10px,2.2svh,22px)}
+.tres .boleto>span{padding:17px 36px 15px}
+}
+/* ---- a page with one bottle: the same wall, the same stone */
+:root:root .tres--una{height:auto;min-height:0!important;padding:0!important;display:block;overflow:visible}
+:root:root .tres--una>.tres__fijo{position:relative;width:100%;max-width:none;margin:0;justify-self:stretch}
+.tres--una .tres__t{visibility:visible;opacity:1;translate:0 0}
+/* a phone held sideways, a very low window: the bottle at the left, the words at the right, all on one screen */
+@media (max-height:520px) and (min-width:560px){
+.tres__pin,.tres--una>.tres__fijo{min-height:0}
+.tres__fijo{--bh:min(68svh,46vw)}
+.tres__sello{display:none}
+.tres__x{left:53vw}
+.tres__n{font-size:min(3.2rem,15svh)!important}
+.tres__k{font-size:1.15rem;margin-top:5px}
+.tres__l{margin-top:2px;font-size:.95rem}
+.tres__d{font-size:1rem;line-height:1.4;margin-top:8px;max-width:38ch}
+.tres__c{margin-top:6px;font-size:.95rem}
+.tres .boleto{margin-top:12px}
+.tres .boleto>span{padding:14px 32px 12px}
+}
+
+@media (max-height:690px) and (min-width:861px){.tres__d,.tres__c{margin-top:calc(var(--u)*1.25)}.tres .boleto{margin-top:calc(var(--u)*2.5)}}
+
+/* ---- a bottle on its stone, anywhere in a page: --pr thickness of the stone, --pb its height from the foot of the scene, --bx where the bottle stands */
+.balda{position:relative}
+.balda>.luz-hoja{z-index:0}
+.balda__p{position:absolute;left:var(--pl,0);right:var(--pd,0);bottom:var(--pb);height:calc(var(--pr)/5.459);aspect-ratio:auto;background-size:calc(100%/(var(--b,1) - var(--a,0))) 100%;background-position:calc(var(--a,0)/(1.0001 - var(--b,1) + var(--a,0))*100%) 0}
+.balda__p--e{transform:scaleX(-1)}
+.balda__b{position:absolute;left:var(--bx);translate:-50% 0;height:var(--bh);bottom:calc(var(--pb) + var(--pr)/5.459*.485 - var(--bh)*.029);display:block;z-index:1;-webkit-tap-highlight-color:transparent}
+
+/* La Historia, El Ritual: words on the left, the bottle on the right */
+:root:root .affiche.balda{isolation:auto;overflow:clip;--pr:40vw;--pb:8svh;--bh:min(56svh,40vw);--bx:72vw}
+.affiche.balda .affiche__deux{min-height:min(84svh,820px);max-width:none}
+.affiche.balda .affiche__objet{display:none}
+.affiche.balda .affiche__mot{position:relative;z-index:1;max-width:min(40vw,34rem)}
+.affiche.balda .balda__p{left:54vw}
+@media (max-width:1000px){:root:root .affiche.balda{--bh:min(46svh,100vw);--pr:min(70vw,calc(var(--bh)*1.3));--pb:auto;--bx:56vw}
+.affiche.balda .affiche__deux{display:block;min-height:0;padding-top:calc(var(--bh) + 7svh + var(--pr)/5.459*.62)}
+.affiche.balda .affiche__mot{max-width:none}
+.affiche.balda .balda__p{left:22vw;bottom:auto;top:calc(4svh + var(--bh)*.971 - var(--pr)/5.459*.515)}
+.affiche.balda .balda__b{bottom:auto;top:4svh}}
+
+/* Les Mezcals: the bottle between the photo and the words */
+.trio__luz{position:absolute;left:40vw;right:0;top:var(--tete-h);bottom:0;--pr:36vw;--pb:7svh;--bh:min(66svh,44vw);--bx:13.4vw;pointer-events:none}
+.trio__luz .balda__p{left:0;right:auto;width:27.4vw}
+.trio .trio__flacon picture{display:none!important}
+.trio__photo{z-index:1}
+@media (max-width:860px){.trio__luz{left:50vw;bottom:auto;--ph:clamp(180px,calc(100svh - var(--tete-h) - 296px),64vh);height:var(--ph);--pb:3svh;--bh:calc(var(--ph) - 5.4svh - 14px);--pr:min(58vw,calc(var(--bh)*1.35));--bx:25vw;overflow:clip}
+.trio__luz .balda__p{width:50vw}}
+
+/* the shop: three painted niches in the white wall, each with its bottle and its agave outside, whose shadow comes in */
+.nicho{--w:#B9A853;--w1:#7A6A28;--w2:#8E7E35;--w3:#CDBD6C;position:relative;display:block;box-sizing:border-box;width:100%;height:clamp(380px,60svh,560px);overflow:hidden;background:url(pared.webp) var(--dx,0) 0/944px 784px,var(--w);background-blend-mode:multiply;border:solid;border-width:15px 13px 0;border-color:var(--w1) var(--w3) transparent var(--w2);box-shadow:0 0 0 1px #fff,-1px -1px 1.5px 1px rgba(110,90,60,.28);
+ --pr:46vw;--pb:-11px;--bh:min(82%,30vw);--bx:44%}
+:root:root .grille .fiche__commande{column-gap:18px}
+:root:root .b2 .grille__media{display:block;width:100%;height:auto;padding:0;margin:0;background:none}
+.nicho[data-b=tobala]{--w:#6FC6BC;--w1:#2C7C78;--w2:#3B918B;--w3:#8FD8CF;--dx:-300px}
+.nicho[data-b=coyote]{--w:#EE7BA4;--w1:#A52F5E;--w2:#BC4271;--w3:#F796BA;--dx:-610px}
+.nicho .balda__b{--bh:440px;height:min(80%,calc(26vw/616*1348))}
+@media (max-width:860px){:root:root .grille--trois .grille__media{margin-inline:auto}.nicho{height:clamp(340px,56svh,480px);--pr:min(88vw,430px);--bx:45%}.nicho .balda__b{height:min(80%,calc(47vw/616*1348))}}
+
+:root:root .b2 .grille--trois .grille__c{background:none!important}
+:root:root .b2 .grille__pied{padding-top:clamp(18px,2.6vh,28px)}
+/* the bar that follows: a strip of the same wall, square like the paper */
+:root:root :is(.b2-barre,.barre-achat){border-radius:3px;background:#fff url(pared.webp) 0 0/944px 784px;box-shadow:0 1px 1px rgba(50,44,34,.16),0 10px 26px rgba(64,58,48,.20)}
+
+/* the page that does not exist: two fonts here too */
+:root:root main .perdu .perdu__titre{font-family:var(--serif)!important;font-size:var(--s2)!important;letter-spacing:0!important;text-transform:none!important;color:#2B2118}
+:root:root .perdu__texte{font-family:var(--serif)!important;font-size:var(--s0)!important}
+:root:root .perdu__liens a{font-family:var(--serif)!important;font-size:var(--s0)!important;letter-spacing:0!important;text-transform:none!important}
+
+/* El Mito: the wall of the house painted olive, and a theatre of cut paper in front of it (mito.js moves it) */
+:root:root .historia .stage,:root:root body[data-page=mito] .tete:is(.est-posee,.a-panneau){background-color:#C9C48D;background-image:linear-gradient(112deg,rgba(255,252,226,.34),rgba(255,252,226,0) 44%,rgba(84,82,30,.13)),url(pared.webp),url(pared.webp),linear-gradient(rgba(120,120,70,.13) 1px,#0000 1px),linear-gradient(90deg,rgba(120,120,70,.13) 1px,#0000 1px);background-size:100% 100%,944px 784px,944px 784px,40px 40px,40px 40px;background-blend-mode:normal,multiply,multiply,normal,normal}
+.mz-escena{position:absolute;inset:0;pointer-events:none}
+.mz{position:absolute;max-width:none!important;max-height:none!important;will-change:transform,opacity;backface-visibility:hidden}
+.mz-grupo,.mz-bot,.mz-rayo,.mz-fuego{display:block}
+.mz-rayo{overflow:hidden}.mz-rayo>*{position:absolute}.mz-bot img{display:block;max-width:none!important;max-height:none!important;will-change:transform}
+/* the fire: each row breathes at its own pace, from its foot */
+.mz-fuego img{position:absolute;max-width:none!important;max-height:none!important;animation:fuego 1.9s ease-in-out infinite alternate;will-change:transform}
+.mz-fuego img:nth-child(2){animation-duration:1.35s;animation-delay:-.6s;animation-direction:alternate-reverse}.mz-fuego img:nth-child(3){animation-duration:1.6s;animation-delay:-1.1s}
+.mz-fuego:nth-of-type(odd)>img:first-child{animation-duration:2.3s;animation-delay:-.9s}
+@keyframes fuego{0%{transform:skewX(-1.5deg) scaleY(.985)}35%{transform:skewX(.5deg) scaleY(1.028)}70%{transform:skewX(-.4deg) scaleY(1)}100%{transform:skewX(1.6deg) scaleY(1.036)}}
+/* the letters of the word: the paper of the label, cut by hand */
+.mz-letra{display:flex;align-items:center;justify-content:center;background:linear-gradient(112deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%,rgba(90,60,20,.12)),url(papel.webp) 0 0/256px,#E6DAC2;background-blend-mode:normal,multiply,normal;box-shadow:0 1px 1px rgba(40,36,8,.38),2px 5px 7px rgba(40,36,8,.24),7px 13px 20px rgba(40,36,8,.17)}
+.mz-letra b{font-family:var(--letra);font-weight:400;line-height:1;color:#B8290F;text-shadow:0 .7px 0 rgba(255,250,236,.8)}
+.mz-ley{margin:0!important;width:max-content;font-family:var(--serif)!important;font-size:var(--s2)!important;line-height:1!important;color:#A02A12!important;translate:-50% 0;white-space:nowrap}
+/* its words: the title like El Ritual, cut out and lit by the same sun ; the story in the serif of every page */
+:root:root .historia .cap{font-family:var(--serif)!important;color:var(--encre)!important;text-shadow:none;visibility:hidden;will-change:transform,opacity}
+:root:root .historia .cap:not(.centre){width:min(38vw,560px);top:max(18vh,calc(var(--tete-h) + var(--u)*4))}
+:root:root .historia #c4a{width:min(30vw,470px)}:root:root .historia #c4a p{font-size:var(--s3)!important;line-height:1.12!important}
+:root:root .historia .cap.titre{visibility:visible;width:min(94vw,1200px);top:44%}
+:root:root .historia .cap p{font-size:clamp(2rem,3.95vw,3.75rem)!important;line-height:1.08!important;letter-spacing:-.018em!important;text-wrap:balance!important;color:inherit!important;text-shadow:.009em .008em .004em rgba(48,44,10,.45),.022em .02em .014em rgba(56,52,14,.24),.05em .045em .04em rgba(66,62,20,.17),.1em .085em .09em rgba(72,68,26,.14)!important}
+:root:root .historia .cap h1{font-family:var(--letra)!important;font-size:clamp(4.2rem,11vw,10.4rem)!important;letter-spacing:.045em!important;line-height:.95!important;color:#FFF8EC!important;text-shadow:-.5px -.6px 0 #fff,.7px .8px 0 #E0DAB0,1.4px 1.7px 0 #B4AE76,2.1px 2.6px 0 #9A9560,.022em .030em .012em rgba(62,58,14,.60),.048em .062em .034em rgba(70,66,18,.40),.090em .116em .070em rgba(78,74,24,.29),.150em .190em .130em rgba(84,80,30,.22)!important}
+:root:root .historia .cap .small,:root:root .historia .cap .lieu{font-family:var(--serif)!important;font-size:var(--s1)!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4!important;color:var(--encre)!important;text-shadow:none!important}
+:root:root .historia .cap.titre .small{font-size:var(--s2)!important}
+:root:root .historia .sceau-mots svg{fill:var(--encre);filter:drop-shadow(.8px 1px .4px rgba(48,44,10,.42)) drop-shadow(3px 3.6px 2.4px rgba(62,58,18,.24)) drop-shadow(8px 9px 7px rgba(72,68,26,.18))}
+:root:root .historia .cap.cloture{top:calc(50% + var(--tete-h,90px)*.5)}
+:root:root .historia .sceau-mots{width:min(56vw,440px,calc((100svh - var(--tete-h,90px) - 215px)*.93))}
+:root:root .historia .filet-blanc{background:rgba(43,33,24,.45)}
+:root:root .historia .hint{font-family:var(--serif);font-size:var(--s0);letter-spacing:0;text-transform:none;color:#2B2118;opacity:1}
+:root:root .historia .hint.off{opacity:0}
+@media (max-width:700px){:root:root .historia :is(.cap,#c4a):not(.centre){width:min(84vw,430px);top:max(12.5vh,calc(var(--tete-h) + var(--u)*2.5))}:root:root .historia .cap p{font-size:clamp(1.75rem,8.4vw,2.6rem)!important}:root:root .historia #c4a p{font-size:clamp(1.35rem,6.5vw,2rem)!important}.mz-ley{font-size:clamp(15px,4.7vw,24px)!important}:root:root .historia .cap h1{font-size:clamp(3.6rem,18.5vw,6.4rem)!important}}
+:root:root .historia__fin,:root:root body[data-page=mito] .pied{background:#fff url(pared.webp) 0 0/944px 784px!important}
+:root:root .hcarte__nom{font-family:var(--serif)!important;font-size:var(--s0)!important;letter-spacing:0!important;text-transform:none!important}
+:root:root .historia__cloture{font-size:var(--s3)!important}
+
+/* La Tierra, the five gestures: the steps go by on the left, one tobalá grows on the right */
+.nueve{position:relative}
+.nueve__n{position:absolute;right:var(--marge);top:calc(var(--tete-h) + 5svh);margin:0;display:flex;align-items:baseline;gap:.12em;color:#A63D24!important;font-family:var(--serif);line-height:.8}
+.nueve__n b{font-weight:400;font-size:clamp(7rem,17vw,16rem);letter-spacing:-.04em;min-width:.62em;text-align:right;font-variant-numeric:lining-nums}
+.nueve__n span{font-size:var(--s3)}
+@media (min-width:861px),(min-width:560px) and (orientation:landscape){
+:root:root .bande.gestos{display:grid;grid-template-columns:minmax(0,1fr) 46vw;column-gap:3vw;padding-bottom:0;overflow:visible}
+:root:root .bande.gestos>header{grid-column:1;display:block;padding:0 0 4svh}
+:root:root .bande.gestos>header .fort{margin-top:.8em!important}
+:root:root .bande.gestos>.gestes{grid-column:1;padding:0 0 26svh;margin:0}
+:root:root .bande.gestos>.gestes>li{display:block;min-height:44svh;padding:5svh 0 0;opacity:.34;transition:opacity .5s var(--lento)}
+:root:root .bande.gestos>.gestes>li.es{opacity:1}
+:root:root .bande.gestos>.gestes>li h3{line-height:1.08!important;letter-spacing:-.015em}
+:root:root .bande.gestos>.gestes>li p{font-size:var(--s1)!important;line-height:1.5!important;margin-top:.7em!important;max-width:27em!important}
+.gestos .nueve{grid-column:2;grid-row:1/3;position:sticky;top:0;height:100svh;align-self:start;margin-right:calc(var(--marge)*-1)}
+}
+@media (max-width:860px) and (orientation:portrait),(max-width:559px){.gestos .nueve{height:62svh;margin:0 calc(var(--marge)*-1)}.nueve__n{top:3svh}.nueve__n b{font-size:clamp(6rem,34vw,11rem)}}
+
+@media (max-height:520px){.nueve__n b{font-size:34svh}}
+
+/* the buying page: every view stands on the stone, by the light of the same window */
+.balda--v{height:min(80svh,760px);--pr:42vw;--pb:5svh;--bh:min(63svh,600px);--bx:52%;margin-left:calc(var(--marge)*-1)}
+.balda--v .balda__p{right:4%}
+.balda>.luz-hoja{-webkit-mask:linear-gradient(#0000,#000 54px,#000 calc(100% - 54px),#0000);mask:linear-gradient(#0000,#000 54px,#000 calc(100% - 54px),#0000)}
+.tres__fijo>.luz-hoja{-webkit-mask:linear-gradient(#000 calc(100% - 44px),#0000);mask:linear-gradient(#000 calc(100% - 44px),#0000)}
+.nueve>.luz-hoja{-webkit-mask:linear-gradient(90deg,#0000,#000 90px),linear-gradient(#000 calc(100% - 34px),#0000);mask:linear-gradient(90deg,#0000,#000 90px),linear-gradient(#000 calc(100% - 34px),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+/* El Registro: the leaves come in from the right, behind the label ; the plant itself stands outside */
+:root:root .regis>.luz-hoja{top:0;height:calc(100% + 12svh)!important;-webkit-mask:linear-gradient(#000 calc(100% - 18svh),#0000);mask:linear-gradient(#000 calc(100% - 18svh),#0000)}
+.regis>:not(.luz-hoja){position:relative;z-index:1}
+/* a low laptop: the label and its button are on the first screen */
+@media (max-height:700px) and (min-width:861px) and (orientation:landscape){:root:root main .regis{padding-top:calc(var(--tete-h) + var(--u)*3)!important;padding-bottom:calc(var(--u)*3)!important}:root:root main .regis h1{margin-bottom:calc(var(--u)*4)!important}}
+/* Les Mezcals: the shade under the stone dies out before the edge */
+:root:root .trio__luz>.luz-hoja{-webkit-mask:linear-gradient(#000 calc(100% - 52px),#0000);mask:linear-gradient(#000 calc(100% - 52px),#0000)}
+/* the three sayings of El Ritual: the same wall, painted twice, and one agave that throws its shadow over all three */
+.dichos-luz{position:relative}
+:root:root .dichos-luz>.luz-hoja{z-index:2;height:calc(100% + 170px)!important;-webkit-mask:linear-gradient(#0000,#000 90px,#000 calc(100% - 90px),#0000);mask:linear-gradient(#0000,#000 90px,#000 calc(100% - 90px),#0000)}
+:root:root .dicho{--pinta:transparent;background:none!important;isolation:isolate}
+:root:root .dicho::before{content:""!important;position:absolute;inset:0;z-index:-1;border:0;opacity:1;
+ background:linear-gradient(112deg,rgba(255,255,255,.20),rgba(255,255,255,0) 38%,rgba(70,30,0,.10)),url(pared.webp) var(--wx,0) var(--wy,0)/944px 784px,url(pared.webp) var(--wx,0) var(--wy,0)/944px 784px,url(pared.webp) var(--wx,0) var(--wy,0)/944px 784px,var(--pinta);background-blend-mode:normal,multiply,multiply,multiply,normal;
+ -webkit-mask-box-image:url(brocha.webp) 48 fill/24px/0 round;mask-border:url(brocha.webp) 48 fill/24px/0 round}
+:root:root .dicho:nth-child(1){--pinta:#FBD3A0}
+:root:root .dicho:nth-child(3){--pinta:#B0452A}
+:root:root .dicho:nth-child(2)::before{content:none!important}
+:root:root .dicho__es{font-size:var(--s2)!important;line-height:1.22!important;letter-spacing:-.005em!important;text-shadow:calc(var(--lx)*.012em) calc(var(--ly)*.020em) .006em rgba(42,37,28,.42),calc(var(--lx)*.05em) calc(var(--ly)*.09em) .05em rgba(52,47,38,.20),calc(var(--lx)*.13em) calc(var(--ly)*.22em) .15em rgba(62,57,48,.14)}
+:root:root .dicho:nth-child(3) .dicho__es{color:#FFF8EC;text-shadow:calc(var(--lx)*.014em) calc(var(--ly)*.026em) .006em rgba(74,18,4,.75),calc(var(--lx)*.06em) calc(var(--ly)*.10em) .05em rgba(74,18,4,.42),calc(var(--lx)*.14em) calc(var(--ly)*.24em) .14em rgba(74,18,4,.28)}
+@media (min-width:1001px){.balda--v>.luz-hoja{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 70px),#0000),linear-gradient(#0000,#000 54px,#000 calc(100% - 54px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 70px),#0000),linear-gradient(#0000,#000 54px,#000 calc(100% - 54px),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}}
+:is(.trio__luz,.commander__vente,.nicho)>.luz-hoja{-webkit-mask:none;mask:none}
+:root:root .page .fiche :is(.galerie,.galerie__v,.autre,.au-panier){overflow:visible;background:none}
+:root:root .galerie>picture{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.balda__b--c{height:calc(var(--bh)*.52);bottom:calc(var(--pb) + var(--pr)/5.459*.40)}
+.bot--c{aspect-ratio:1100/799}
+:root:root .galerie__v>.balda{display:block}
+/* a photo opened large lies on the same wall */
+:root:root .visionneuse{background:#fff url(pared.webp) 0 0/944px 784px!important}
+:root:root .visionneuse img[src*=bouteilles]{mix-blend-mode:multiply}
+@media (min-width:1001px){:root:root .fiche__agave .embleme{width:clamp(48px,11svh,96px)!important;height:clamp(48px,11svh,96px)!important}:root:root .fiche__achat{padding-top:0}}
+/* the two other bottles share one stone */
+:root:root .autres__b{--pr:42vw;--pb:74px;--bh:min(44svh,27vw);margin-left:calc(var(--marge)*-1);padding-left:var(--marge)}
+.autres__b .balda__p{right:0}
+:root:root .autres__b>.luz-hoja{top:-90px;left:0;width:calc(100% + 5vw)!important;height:calc(100% + 90px)!important;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 5vw),#0000),linear-gradient(#0000,#000 80px,#000 calc(100% - 60px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 5vw),#0000),linear-gradient(#0000,#000 80px,#000 calc(100% - 60px),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+:root:root .autres__b .autre{position:relative;z-index:1;display:block;text-align:center}
+.autre__b{display:block;height:var(--bh);width:max-content;margin:0 auto calc(var(--pr)/5.459*.515 + var(--bh)*-.029 + 14px)}
+@media (min-width:1001px){:root:root .galerie__v>picture{display:none!important}:root:root .galerie__v{cursor:default}}
+@media (max-width:1000px){:root:root .galerie__v>.balda{display:none}
+.balda--v{height:min(47svh,440px);--pb:1.2svh;--bh:min(39svh,370px);--pr:min(84vw,calc(var(--bh)*1.3));--bx:50%;margin:0 calc(var(--marge)*-1)}
+.balda--v .balda__p{right:9%}
+:root:root .galerie__v img{mix-blend-mode:multiply}
+:root:root .autres__b{--pb:62px;--bh:min(30svh,58vw);--pr:min(84vw,calc(var(--bh)*1.7));margin-right:calc(var(--marge)*-1);padding-right:var(--marge)}.autres__b .balda__p{right:0}}
+
+/* the order, at the foot of each bottle's page */
+:root:root .commander__vente.balda{--pr:38vw;--bh:min(44svh,30vw);--bx:50%;--pb:calc(100% - var(--bh) - 9svh - 24px);justify-content:flex-end;padding-top:calc(var(--bh) + 9svh + 38vw/5.459*.62)}
+.commander__vente.balda>*{position:relative;z-index:1}.commander__vente.balda>.luz-hoja,.commander__vente.balda>.balda__p,.commander__vente.balda>.balda__b{position:absolute}
+@media (max-width:900px){:root:root .commander__vente.balda{--bh:min(40svh,86vw);--pr:min(74vw,calc(var(--bh)*1.3));--pb:calc(100% - var(--bh) - 5svh - 18px);padding-top:calc(var(--bh) + 5svh + var(--pr)/5.459*.62)}}
+@media (max-width:1000px) and (max-height:520px) and (min-width:560px){
+:root:root .fiche{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3vw;align-items:start}
+:root:root .fiche :is(.galerie__vignettes,.fiche__autres2,.fiche__deplis){grid-column:1/-1}
+.balda--v{height:calc(100svh - 84px);--bh:66svh;--pb:2svh;--bx:54%;margin:0 0 0 calc(var(--marge)*-1)}
+.balda--v .balda__p{right:4%}
+}
+@media (prefers-reduced-motion:reduce){.tres__t,.bot__et,.boleto,.luz-hoja{transition:none!important}}
